@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
+import { GraduationCap, Briefcase } from "lucide-react";
+
 const TIMELINE = [
    {
       period: "2024 – Present",
@@ -10,8 +12,8 @@ const TIMELINE = [
       company: "Rajiv Gandhi Institute of Technology, Kottayam",
       type: "Education",
       desc: "Deepening expertise in advanced algorithms, cloud computing, and enterprise software systems as part of the MCA program.",
-      tags: ["Cloud", "Enterprise Systems", "Advanced Algorithms"],
-      icon: "📚",
+      tags: ["DSA", "Networking", "Advanced Algorithms"],
+      icon: GraduationCap,
    },
    {
       period: "06/11/2023 - 28/02/2024",
@@ -19,8 +21,8 @@ const TIMELINE = [
       company: "Xmigrate",
       type: "Internship",
       desc: "Worked on full-stack web features for Xmigrate's migration platform. Contributed to building responsive dashboards, REST API integrations, and bug fixes across the MERN stack. Collaborated in an agile team environment with regular code reviews.",
-      tags: ["React", "Node.js", "MongoDB", "REST APIs", "Agile"],
-      icon: "💼",
+      tags: ["Next.js", "TailwindCSS"],
+      icon: Briefcase,
    },
    {
       period: "2022 – 2024",
@@ -28,8 +30,8 @@ const TIMELINE = [
       company: "Mar Augusthinos College, Ramapuram",
       type: "Education",
       desc: "Strong foundation in data structures, algorithms, web development, and database management. Built multiple projects across diverse domains including e-commerce, AI, and blockchain.",
-      tags: ["DSA", "DBMS", "Web Dev", "OOP", "Networking"],
-      icon: "🎓",
+      tags: ["DSA", "DBMS", "Web Dev", "OOP"],
+      icon: GraduationCap,
    },
 ];
 
@@ -45,6 +47,7 @@ function TimelineItem({
 }) {
    const ref = useRef<HTMLDivElement>(null);
    const inView = useInView(ref, { once: true, margin: "-60px" });
+   const Icon = item.icon as React.ElementType;
 
    return (
       <motion.div
@@ -105,7 +108,9 @@ function TimelineItem({
                }}
             >
                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                  <span style={{ fontSize: "1.5rem" }}>{item.icon}</span>
+                  <span style={{ fontSize: "1.5rem", display: "flex", alignItems: "center" }}>
+                     <Icon size={24} />
+                  </span>
                   <div>
                      <h3
                         style={{

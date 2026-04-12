@@ -4,12 +4,14 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 
+import { Blocks, Pizza, Bot, ShoppingCart, ExternalLink } from "lucide-react";
+
 export interface Project {
    slug: string;
    title: string;
    description: string;
    tech: string[];
-   emoji: string;
+   icon: React.ElementType;
    gradient: string;
    liveUrl: string;
    githubUrl: string;
@@ -24,7 +26,7 @@ export const PROJECTS: Project[] = [
       description:
          "Decentralized crowdfunding platform on Ethereum. Smart contracts handle fund management, ensuring transparency and trustless transactions.",
       tech: ["Solidity", "React", "Web3.js", "Ethereum", "MetaMask"],
-      emoji: "⛓️",
+      icon: Blocks,
       gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
       liveUrl: "https://crowdfunding-bc.onrender.com/",
       githubUrl: "https://github.com/itzzFirenze/CrowdFunding-bc.git",
@@ -43,7 +45,7 @@ export const PROJECTS: Project[] = [
       description:
          "Full-stack MERN application with real-time order tracking, restaurant management, user authentication, and payment integration.",
       tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
-      emoji: "🍕",
+      icon: Pizza,
       gradient: "linear-gradient(135deg, #f97316, #eab308)",
       liveUrl: "https://food-delivery-app-frontend-ocvi.onrender.com",
       githubUrl: "https://github.com/itzzFirenze/Food-Delivery-app.git",
@@ -61,8 +63,8 @@ export const PROJECTS: Project[] = [
       title: "AI Exam Management System",
       description:
          "Intelligent exam platform with AI-powered grading, OCR answer-sheet scanning, automated report generation, and cheat detection.",
-      tech: ["Python", "React", "OCR", "OpenAI API", "MySQL"],
-      emoji: "🤖",
+      tech: ["MongoDB", "Express.js", "React", "Node.js", "OpenAI API"],
+      icon: Bot,
       gradient: "linear-gradient(135deg, #6366f1, #22d3ee)",
       liveUrl: "https://ai-exam-frontend-n8f4.onrender.com",
       githubUrl: "https://github.com/itzzFirenze/ai-exam.git",
@@ -80,8 +82,8 @@ export const PROJECTS: Project[] = [
       title: "E-Commerce Platform",
       description:
          "Feature-rich e-commerce solution with product management, shopping cart, payment gateway, and admin analytics dashboard.",
-      tech: ["PHP", "MySQL", "JavaScript", "CSS", "Stripe"],
-      emoji: "🛒",
+      tech: ["MongoDB", "Express.js", "Node.js", "React"],
+      icon: ShoppingCart,
       gradient: "linear-gradient(135deg, #10b981, #06b6d4)",
       liveUrl: "https://antonys-store-frontend.onrender.com",
       githubUrl: "https://github.com/itzzFirenze/antonys-store.git",
@@ -99,6 +101,8 @@ export const PROJECTS: Project[] = [
 function ProjectCard({ project, index }: { project: Project; index: number }) {
    const ref = useRef<HTMLDivElement>(null);
    const inView = useInView(ref, { once: true, margin: "-80px" });
+
+   const Icon = project.icon;
 
    return (
       <motion.div
@@ -125,7 +129,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
          {/* Header */}
          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
-            <span style={{ fontSize: "2rem" }}>{project.emoji}</span>
+            <span style={{ fontSize: "2rem", display: "flex", alignItems: "center" }}>
+               <Icon size={32} />
+            </span>
             <div>
                <h3
                   style={{
@@ -222,7 +228,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   textDecoration: "none",
                   border: "1.5px solid rgba(255,255,255,0.1)",
                   transition: "border-color 0.2s ease, color 0.2s ease",
-                  display: "block",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.4rem",
                }}
                onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.borderColor = "rgba(34,211,238,0.4)";
@@ -233,7 +242,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
                }}
             >
-               Live Demo ↗
+               Live Demo <ExternalLink size={14} />
             </a>
          </div>
       </motion.div>

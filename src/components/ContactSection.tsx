@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { Mail } from "lucide-react";
 
 const SOCIAL_LINKS = [
    {
@@ -215,7 +216,9 @@ export default function ContactSection() {
                      (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(99,102,241,0.45)";
                   }}
                >
-                  Send me an Email ✉️
+                  <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                     Send me an Email <Mail size={18} />
+                  </span>
                </a>
 
                {/* Divider */}
