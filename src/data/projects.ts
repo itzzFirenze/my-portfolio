@@ -5,6 +5,7 @@ export interface Project {
    title: string;
    description: string;
    tech: string[];
+   iconName: "Blocks" | "Pizza" | "Bot" | "ShoppingCart";
    icon: React.ElementType;
    gradient: string;
    liveUrl: string;
@@ -20,6 +21,7 @@ export const PROJECTS: Project[] = [
       description:
          "Decentralized crowdfunding platform on Ethereum. Smart contracts handle fund management, ensuring transparency and trustless transactions.",
       tech: ["Solidity", "React", "Web3.js", "Ethereum", "MetaMask"],
+      iconName: "Blocks",
       icon: Blocks,
       gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
       liveUrl: "https://crowdfunding-bc.onrender.com/",
@@ -39,6 +41,7 @@ export const PROJECTS: Project[] = [
       description:
          "Full-stack MERN application with real-time order tracking, restaurant management, user authentication, and payment integration.",
       tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
+      iconName: "Pizza",
       icon: Pizza,
       gradient: "linear-gradient(135deg, #f97316, #eab308)",
       liveUrl: "https://food-delivery-app-frontend-ocvi.onrender.com",
@@ -58,6 +61,7 @@ export const PROJECTS: Project[] = [
       description:
          "Intelligent exam platform with AI-powered grading, OCR answer-sheet scanning, automated report generation, and cheat detection.",
       tech: ["MongoDB", "Express.js", "React", "Node.js", "OpenAI API"],
+      iconName: "Bot",
       icon: Bot,
       gradient: "linear-gradient(135deg, #6366f1, #22d3ee)",
       liveUrl: "https://ai-exam-frontend-n8f4.onrender.com",
@@ -77,6 +81,7 @@ export const PROJECTS: Project[] = [
       description:
          "Feature-rich e-commerce solution with product management, shopping cart, payment gateway, and admin analytics dashboard.",
       tech: ["MongoDB", "Express.js", "Node.js", "React"],
+      iconName: "ShoppingCart",
       icon: ShoppingCart,
       gradient: "linear-gradient(135deg, #10b981, #06b6d4)",
       liveUrl: "https://antonys-store-frontend.onrender.com",
