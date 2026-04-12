@@ -1,4 +1,4 @@
-import { PROJECTS } from "@/components/ProjectsSection";
+import { PROJECTS } from "@/data/projects";
 import type { Metadata } from "next";
 import ProjectDetailClient from "./ProjectDetailClient";
 import { notFound } from "next/navigation";
