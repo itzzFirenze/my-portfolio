@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import type { Project } from "@/components/ProjectsSection";
+import type { Project } from "@/data/projects";
 
 export default function ProjectDetailClient({ project }: { project: Project }) {
   return (
@@ -62,14 +62,17 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           </Link>
         </motion.div>
 
-        {/* Emoji */}
         <motion.div
           initial={{ scale: 0, rotate: -20 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ duration: 0.5, type: "spring", stiffness: 200 }}
-          style={{ fontSize: "4rem", marginBottom: "1.25rem" }}
+          style={{ display: "flex", justifyContent: "center", marginBottom: "1.25rem" }}
         >
-          {project.emoji}
+          {project.icon && (
+            <span style={{ color: "var(--text-primary)" }}>
+              {<project.icon size={64} />}
+            </span>
+          )}
         </motion.div>
 
         <motion.h1
