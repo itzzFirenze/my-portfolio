@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import ProfileCard from "./ProfileCard";
 
 const SKILLS = [
    { name: "JavaScript", level: 88, color: "#f7df1e" },
@@ -234,24 +235,43 @@ export default function AboutSection() {
                </motion.div>
 
                {/* Skills */}
-               <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                  <h3
-                     style={{
-                        fontFamily: "'Space Grotesk', sans-serif",
-                        fontSize: "0.8rem",
-                        fontWeight: 600,
-                        letterSpacing: "0.15em",
-                        textTransform: "uppercase",
-                        color: "var(--text-muted)",
-                        marginBottom: "0.25rem",
-                     }}
-                  >
-                     Technical Proficiency
-                  </h3>
-                  {SKILLS.map((skill, i) => (
-                     <SkillBar key={skill.name} {...skill} index={i} />
-                  ))}
+               <div style={{ display: "none" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+                     <h3
+                        style={{
+                           fontFamily: "'Space Grotesk', sans-serif",
+                           fontSize: "0.8rem",
+                           fontWeight: 600,
+                           letterSpacing: "0.15em",
+                           textTransform: "uppercase",
+                           color: "var(--text-muted)",
+                           marginBottom: "0.25rem",
+                        }}
+                     >
+                        Technical Proficiency
+                     </h3>
+                     {SKILLS.map((skill, i) => (
+                        <SkillBar key={skill.name} {...skill} index={i} />
+                     ))}
+                  </div>
                </div>
+
+               <ProfileCard
+                  name="Joel Antony"
+                  title="Software Engineer"
+                  //   handle="itzzFirenze"
+                  //   status="Open to Work"
+                  //   contactText="Contact Me"
+                  avatarUrl="/images/profilenew.png"
+                  imageOffsetY={-70}
+                  showUserInfo={false}
+                  enableTilt={true}
+                  enableMobileTilt={false}
+                  onContactClick={() => { document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+                  behindGlowColor="rgba(125, 190, 255, 0.67)"
+                  behindGlowEnabled
+                  innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
+               />
             </div>
          </div>
       </section>

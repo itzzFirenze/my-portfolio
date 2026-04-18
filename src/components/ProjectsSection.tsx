@@ -39,10 +39,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
          />
 
          {/* Header */}
-         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
-            <span style={{ fontSize: "2rem", display: "flex", alignItems: "center" }}>
-               <Icon size={32} />
-            </span>
+         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem", minHeight: "3.5rem" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", flexShrink: 0 }}>
+               {typeof project.icon === "string" ? (
+                  <img src={project.icon} alt={`${project.title} icon`} width={project.logoSize || 32} height={project.logoSize || 32} style={{ borderRadius: "0.5rem", objectFit: "contain" }} />
+               ) : (
+                  <Icon size={project.logoSize || 32} />
+               )}
+            </div>
             <div>
                <h3
                   style={{
@@ -65,13 +69,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                fontSize: "0.875rem",
                lineHeight: 1.7,
                marginBottom: "1.25rem",
+               minHeight: "5.5rem",
             }}
          >
             {project.description}
          </p>
 
          {/* Tech stack */}
-         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.5rem" }}>
+         <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", marginBottom: "1.5rem", minHeight: "3.5rem", alignContent: "flex-start" }}>
             {project.tech.map((t) => (
                <span
                   key={t}
@@ -94,7 +99,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
          {/* Actions */}
          <div style={{ display: "flex", gap: "0.75rem", marginTop: "auto" }}>
             <a
-               href={project.githubUrl}
+               href={project.liveUrl}
                target="_blank"
                rel="noopener noreferrer"
                style={{
@@ -109,7 +114,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   textAlign: "center",
                   textDecoration: "none",
                   transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                  display: "block",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.4rem",
                }}
                onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
@@ -120,10 +128,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   (e.currentTarget as HTMLElement).style.boxShadow = "";
                }}
             >
-               View Project
+               Live Demo <ExternalLink size={14} />
             </a>
             <a
-               href={project.liveUrl}
+               href={project.githubUrl}
                target="_blank"
                rel="noopener noreferrer"
                style={{
@@ -153,7 +161,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
                }}
             >
-               Live Demo <ExternalLink size={14} />
+               View Project
             </a>
          </div>
       </motion.div>
