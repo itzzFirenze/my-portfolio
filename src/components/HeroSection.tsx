@@ -285,7 +285,7 @@ export default function HeroSection() {
                   letterSpacing: "0.01em",
                }}
             >
-               Full Stack Developer&ensp;·&ensp;MCA Student&ensp;·&ensp;AI & Blockchain Enthusiast
+               Full Stack Developer
             </motion.p>
 
             {/* CTA Buttons */}

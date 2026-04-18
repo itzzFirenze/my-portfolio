@@ -6,26 +6,22 @@ import { motion, useInView } from "framer-motion";
 import { Zap, FileCode2, FileCode, FileCog, Atom, Triangle, Palette, Hexagon, Rocket, Leaf, Database, Blocks, Lock, Bot, Eye, Link, GitBranch, Key, Globe, AppWindow, Server, Settings, Sparkles } from "lucide-react";
 
 const SKILL_TAGS = [
-   { name: "JavaScript", icon: Zap, color: "#f7df1e" },
-   { name: "TypeScript", icon: FileCode2, color: "#3178c6" },
-   { name: "Python", icon: FileCode, color: "#3776ab" },
+   { name: "JavaScript", icon: "/logo/logo-js.svg", color: "#f7df1e" },
+   { name: "HTML5", icon: "/logo/logo-html5.svg", color: "#f7df1e" },
+   { name: "TypeScript", icon: "/logo/logo-ts.svg", color: "#3178c6" },
+   { name: "Python", icon: "/logo/logo-python.svg", color: "#3776ab" },
    { name: "C", icon: FileCog, color: "#a8b9cc" },
-   { name: "React", icon: Atom, color: "#61dafb" },
-   { name: "Next.js", icon: Triangle, color: "#ffffff" },
-   { name: "Tailwind CSS", icon: Palette, color: "#38bdf8" },
-   { name: "Node.js", icon: Hexagon, color: "#68a063" },
-   { name: "Express.js", icon: Rocket, color: "#fff" },
-   { name: "PHP", icon: FileCode, color: "#777bb4" },
-   { name: "MongoDB", icon: Leaf, color: "#4db33d" },
-   { name: "MySQL", icon: Database, color: "#4479a1" },
-   { name: "Blockchain", icon: Blocks, color: "#f59e0b" },
-   { name: "Solidity", icon: Lock, color: "#627eea" },
-   { name: "AI / ML", icon: Bot, color: "#ec4899" },
-   { name: "OCR", icon: Eye, color: "#10b981" },
+   { name: "React", icon: "/logo/logo-react.svg", color: "#61dafb" },
+   { name: "Next.js", icon: "/logo/logo-nextjs.svg", color: "#ffffff" },
+   { name: "Tailwind CSS", icon: "/logo/logo-tailwindcss.svg", color: "#38bdf8" },
+   { name: "Node.js", icon: "/logo/logo-nodejs.svg", color: "#68a063" },
+   { name: "Express.js", icon: "/logo/logo-expressjs.svg", color: "#fff" },
+   { name: "PHP", icon: "/logo/logo-php.svg", color: "#777bb4" },
+   { name: "MongoDB", icon: "/logo/logo-mongodb.svg", color: "#4db33d" },
+   { name: "MySQL", icon: "/logo/logo-mysql.svg", color: "#4479a1" },
    { name: "REST APIs", icon: Link, color: "#6366f1" },
    { name: "Git", icon: GitBranch, color: "#f05032" },
    { name: "JWT Auth", icon: Key, color: "#f59e0b" },
-   { name: "Web3.js", icon: Globe, color: "#f16822" },
 ];
 
 const CATEGORIES = [
@@ -70,7 +66,7 @@ function FloatingTag({
    animIndex,
 }: {
    name: string;
-   icon: React.ElementType;
+   icon: React.ElementType | string;
    color: string;
    delay: number;
    animIndex: number;
@@ -97,7 +93,11 @@ function FloatingTag({
          }}
       >
          <span style={{ fontSize: "0.9rem", display: "flex", alignItems: "center" }}>
-            <Icon size={16} />
+            {typeof Icon === "string" ? (
+               <img src={Icon} alt={name} width={16} height={16} />
+            ) : (
+               <Icon size={16} />
+            )}
          </span>
          <span
             style={{
