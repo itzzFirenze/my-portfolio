@@ -381,7 +381,7 @@ export default function ContactSection() {
                         rel="noopener noreferrer"
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={inView ? { opacity: 1, scale: 1 } : {}}
-                        transition={{ delay: 0.4 + i * 0.1 }}
+                        transition={{ delay: 0.1 }}
                         whileHover={{ scale: 1.1, y: -4 }}
                         style={{
                            display: "flex",

@@ -258,7 +258,7 @@ export default function AboutSection() {
 
                <ProfileCard
                   name="Joel Antony"
-                  title="Software Engineer"
+                  title="Software Developer"
                   //   handle="itzzFirenze"
                   //   status="Open to Work"
                   //   contactText="Contact Me"

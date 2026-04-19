@@ -214,7 +214,10 @@ export default function ProjectsSection() {
                      maxWidth: 480,
                   }}
                >
-                  Each project represents a real problem solved with thoughtful engineering.
+                  Each project represents a real problem solved with thoughtful engineering.<br />
+                  <span style={{ fontSize: "0.8rem", opacity: 0.6, fontStyle: "italic", display: "inline-block", marginTop: "0.4rem" }}>
+                     *Note: It may take 1-2 minutes for the backend to load when viewing live sites.
+                  </span>
                </motion.p>
             </div>
 
