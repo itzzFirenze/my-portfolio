@@ -2,11 +2,10 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Blocks, Pizza, Bot, ShoppingCart } from "lucide-react";
+import { Blocks, Pizza, Bot, ShoppingCart, ExternalLink, GitBranch, ChevronRight, ArrowLeft } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 const ICON_MAP = { Blocks, Pizza, Bot, ShoppingCart } as const;
-
 
 type ClientSafeProject = Omit<Project, "icon">;
 
@@ -25,7 +24,7 @@ export default function ProjectDetailClient({
             padding: "0",
          }}
       >
-         {/* Header with gradient */}
+         {/* Header */}
          <div
             style={{
                padding: "6rem 1.5rem 4rem",
@@ -39,8 +38,7 @@ export default function ProjectDetailClient({
                style={{
                   position: "absolute",
                   inset: 0,
-                  background: `radial-gradient(ellipse 60% 60% at 50% 50%, ${project.gradient.includes("#6366f1") ? "rgba(99,102,241,0.15)" : "rgba(34,211,238,0.12)"
-                     } 0%, transparent 70%)`,
+                  background: `radial-gradient(ellipse 60% 60% at 50% 50%, rgba(139, 92, 246, 0.12) 0%, transparent 70%)`,
                   pointerEvents: "none",
                }}
             />
@@ -57,18 +55,29 @@ export default function ProjectDetailClient({
                   style={{
                      display: "inline-flex",
                      alignItems: "center",
-                     gap: "0.4rem",
-                     fontFamily: "'Fira Code', monospace",
-                     fontSize: "0.75rem",
-                     letterSpacing: "0.12em",
+                     gap: "0.5rem",
+                     fontFamily: "'Space Grotesk', sans-serif",
+                     fontSize: "0.8rem",
+                     fontWeight: 500,
+                     letterSpacing: "0.04em",
                      color: "var(--text-muted)",
                      textDecoration: "none",
-                     transition: "color 0.2s ease",
+                     padding: "0.4rem 1rem",
+                     borderRadius: 999,
+                     background: "rgba(255, 255, 255, 0.03)",
+                     border: "1px solid rgba(255, 255, 255, 0.06)",
+                     transition: "color 0.2s ease, border-color 0.2s ease",
                   }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--accent-cyan)")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "var(--text-muted)")}
+                  onMouseEnter={(e) => {
+                     (e.currentTarget as HTMLElement).style.color = "var(--accent-primary)";
+                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(139, 92, 246, 0.3)";
+                  }}
+                  onMouseLeave={(e) => {
+                     (e.currentTarget as HTMLElement).style.color = "var(--text-muted)";
+                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(255, 255, 255, 0.06)";
+                  }}
                >
-                  ← Back to portfolio
+                  <ArrowLeft size={14} /> Back to portfolio
                </Link>
             </motion.div>
 
@@ -79,9 +88,20 @@ export default function ProjectDetailClient({
                style={{ display: "flex", justifyContent: "center", marginBottom: "1.25rem" }}
             >
                {Icon && (
-                  <span style={{ color: "var(--text-primary)" }}>
-                     <Icon size={64} />
-                  </span>
+                  <div
+                     className="glass"
+                     style={{
+                        width: 80,
+                        height: 80,
+                        borderRadius: "1.25rem",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "var(--text-primary)",
+                     }}
+                  >
+                     <Icon size={40} />
+                  </div>
                )}
             </motion.div>
 
@@ -90,7 +110,7 @@ export default function ProjectDetailClient({
                animate={{ opacity: 1, y: 0 }}
                transition={{ delay: 0.1, duration: 0.5 }}
                style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontFamily: "'Syne', 'Space Grotesk', sans-serif",
                   fontSize: "clamp(1.8rem, 5vw, 3rem)",
                   fontWeight: 800,
                   letterSpacing: "-0.03em",
@@ -106,7 +126,7 @@ export default function ProjectDetailClient({
                transition={{ delay: 0.2, duration: 0.5 }}
                style={{
                   color: "var(--text-secondary)",
-                  fontSize: "1rem",
+                  fontSize: "0.95rem",
                   maxWidth: 560,
                   margin: "0 auto 2rem",
                   lineHeight: 1.7,
@@ -125,13 +145,12 @@ export default function ProjectDetailClient({
                {project.tech.map((t) => (
                   <span
                      key={t}
+                     className="glass-subtle"
                      style={{
                         fontFamily: "'Fira Code', monospace",
-                        fontSize: "0.7rem",
+                        fontSize: "0.68rem",
                         padding: "0.3rem 0.75rem",
                         borderRadius: "0.375rem",
-                        background: "rgba(99,102,241,0.12)",
-                        border: "1px solid rgba(99,102,241,0.25)",
                         color: "var(--accent-primary)",
                         letterSpacing: "0.04em",
                      }}
@@ -154,7 +173,7 @@ export default function ProjectDetailClient({
             <div
                style={{
                   height: 1,
-                  background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)",
+                  background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent)",
                   marginBottom: "3rem",
                }}
             />
@@ -168,11 +187,11 @@ export default function ProjectDetailClient({
             >
                <h2
                   style={{
-                     fontFamily: "'Space Grotesk', sans-serif",
+                     fontFamily: "'Syne', 'Space Grotesk', sans-serif",
                      fontSize: "1.25rem",
                      fontWeight: 700,
                      marginBottom: "1rem",
-                     color: "var(--accent-cyan)",
+                     color: "var(--accent-teal)",
                   }}
                >
                   Overview
@@ -181,7 +200,7 @@ export default function ProjectDetailClient({
                   style={{
                      color: "var(--text-secondary)",
                      lineHeight: 1.8,
-                     fontSize: "0.95rem",
+                     fontSize: "0.92rem",
                   }}
                >
                   {project.longDescription}
@@ -197,11 +216,11 @@ export default function ProjectDetailClient({
             >
                <h2
                   style={{
-                     fontFamily: "'Space Grotesk', sans-serif",
+                     fontFamily: "'Syne', 'Space Grotesk', sans-serif",
                      fontSize: "1.25rem",
                      fontWeight: 700,
                      marginBottom: "1.25rem",
-                     color: "var(--accent-cyan)",
+                     color: "var(--accent-teal)",
                   }}
                >
                   Key Features
@@ -213,28 +232,26 @@ export default function ProjectDetailClient({
                         initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.55 + i * 0.08 }}
+                        className="glass-subtle gradient-border"
                         style={{
                            display: "flex",
                            alignItems: "center",
                            gap: "0.75rem",
-                           padding: "0.875rem 1.25rem",
-                           borderRadius: "0.75rem",
-                           background: "rgba(255,255,255,0.03)",
-                           border: "1px solid rgba(255,255,255,0.06)",
+                           padding: "0.9rem 1.25rem",
+                           borderRadius: "0.875rem",
                            fontFamily: "'Space Grotesk', sans-serif",
                            fontSize: "0.875rem",
                            color: "var(--text-secondary)",
+                           transition: "transform 0.2s ease",
+                        }}
+                        onMouseEnter={(e) => {
+                           (e.currentTarget as HTMLElement).style.transform = "translateX(6px)";
+                        }}
+                        onMouseLeave={(e) => {
+                           (e.currentTarget as HTMLElement).style.transform = "";
                         }}
                      >
-                        <span
-                           style={{
-                              color: "var(--accent-primary)",
-                              fontSize: "0.7rem",
-                              fontFamily: "'Fira Code', monospace",
-                           }}
-                        >
-                           ▸
-                        </span>
+                        <ChevronRight size={14} style={{ color: "var(--accent-primary)", flexShrink: 0 }} />
                         {f}
                      </motion.li>
                   ))}
@@ -252,55 +269,59 @@ export default function ProjectDetailClient({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="gradient-border"
                   style={{
-                     padding: "0.875rem 2rem",
+                     padding: "0.9rem 2rem",
                      borderRadius: 999,
-                     background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                     background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
                      color: "#fff",
                      fontFamily: "'Space Grotesk', sans-serif",
                      fontWeight: 700,
                      fontSize: "0.875rem",
                      textDecoration: "none",
-                     boxShadow: "0 8px 24px rgba(99,102,241,0.4)",
-                     transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                     boxShadow: "0 8px 24px rgba(139, 92, 246, 0.35)",
+                     transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                     display: "inline-flex",
+                     alignItems: "center",
+                     gap: "0.5rem",
                   }}
                   onMouseEnter={(e) => {
                      (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
-                     (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 40px rgba(99,102,241,0.55)";
+                     (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 40px rgba(139, 92, 246, 0.5)";
                   }}
                   onMouseLeave={(e) => {
                      (e.currentTarget as HTMLElement).style.transform = "";
-                     (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 24px rgba(99,102,241,0.4)";
+                     (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 24px rgba(139, 92, 246, 0.35)";
                   }}
                >
-                  Live Demo ↗
+                  Live Demo <ExternalLink size={15} />
                </a>
                <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="glass gradient-border"
                   style={{
-                     padding: "0.875rem 2rem",
+                     padding: "0.9rem 2rem",
                      borderRadius: 999,
-                     background: "rgba(255,255,255,0.06)",
                      color: "var(--text-primary)",
                      fontFamily: "'Space Grotesk', sans-serif",
                      fontWeight: 700,
                      fontSize: "0.875rem",
                      textDecoration: "none",
-                     border: "1.5px solid rgba(255,255,255,0.1)",
-                     transition: "border-color 0.2s ease, transform 0.2s ease",
+                     transition: "transform 0.25s ease, border-color 0.2s ease",
+                     display: "inline-flex",
+                     alignItems: "center",
+                     gap: "0.5rem",
                   }}
                   onMouseEnter={(e) => {
-                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(99,102,241,0.5)";
                      (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
                   }}
                   onMouseLeave={(e) => {
-                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.1)";
                      (e.currentTarget as HTMLElement).style.transform = "";
                   }}
                >
-                  View on GitHub
+                  <GitBranch size={15} /> View on GitHub
                </a>
             </motion.div>
          </div>

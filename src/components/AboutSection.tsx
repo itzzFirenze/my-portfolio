@@ -3,85 +3,19 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import ProfileCard from "./ProfileCard";
+import { GraduationCap, MapPin, Briefcase } from "lucide-react";
 
-const SKILLS = [
-   { name: "JavaScript", level: 88, color: "#f7df1e" },
-   { name: "React / Next.js", level: 85, color: "#61dafb" },
-   { name: "Node.js / Express", level: 82, color: "#68a063" },
-   { name: "Python", level: 80, color: "#3776ab" },
-   { name: "MongoDB", level: 78, color: "#4db33d" },
-   { name: "PHP", level: 72, color: "#777bb4" },
-   { name: "MySQL", level: 75, color: "#4479a1" },
-   { name: "Tailwind CSS", level: 90, color: "#38bdf8" },
-   { name: "Blockchain / Web3", level: 60, color: "#f59e0b" },
-   { name: "AI / ML basics", level: 65, color: "#ec4899" },
+const STATS = [
+   { label: "Projects Built", value: "5+", icon: "🚀" },
+   { label: "Tech Stack", value: "12+", icon: "⚡" },
+   { label: "Internship", value: "1", icon: "💼" },
 ];
 
-function SkillBar({
-   name,
-   level,
-   color,
-   index,
-}: {
-   name: string;
-   level: number;
-   color: string;
-   index: number;
-}) {
-   const ref = useRef<HTMLDivElement>(null);
-   const inView = useInView(ref, { once: true, margin: "-60px" });
-
-   return (
-      <motion.div
-         ref={ref}
-         initial={{ opacity: 0, x: -24 }}
-         animate={inView ? { opacity: 1, x: 0 } : {}}
-         transition={{ delay: index * 0.07, duration: 0.5, ease: "easeOut" }}
-      >
-         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.4rem" }}>
-            <span
-               style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  fontSize: "0.85rem",
-                  fontWeight: 500,
-                  color: "var(--text-primary)",
-               }}
-            >
-               {name}
-            </span>
-            <span
-               style={{
-                  fontFamily: "'Fira Code', monospace",
-                  fontSize: "0.75rem",
-                  color: "var(--text-muted)",
-               }}
-            >
-               {level}%
-            </span>
-         </div>
-         <div
-            style={{
-               height: 5,
-               borderRadius: 999,
-               background: "rgba(255,255,255,0.06)",
-               overflow: "hidden",
-            }}
-         >
-            <motion.div
-               initial={{ width: 0 }}
-               animate={inView ? { width: `${level}%` } : {}}
-               transition={{ delay: index * 0.07 + 0.2, duration: 1.4, ease: [0.4, 0, 0.2, 1] }}
-               style={{
-                  height: "100%",
-                  borderRadius: 999,
-                  background: `linear-gradient(90deg, var(--accent-primary), ${color})`,
-                  boxShadow: `0 0 8px ${color}55`,
-               }}
-            />
-         </div>
-      </motion.div>
-   );
-}
+const CURRENTLY = [
+   { icon: GraduationCap, text: "Pursuing MCA", color: "var(--accent-primary)" },
+   { icon: Briefcase, text: "Open to Work", color: "var(--accent-teal)" },
+   { icon: MapPin, text: "India", color: "var(--accent-warm)" },
+];
 
 export default function AboutSection() {
    const titleRef = useRef<HTMLDivElement>(null);
@@ -89,28 +23,17 @@ export default function AboutSection() {
 
    return (
       <section id="about" style={{ position: "relative", overflow: "hidden" }}>
-         {/* Top separator glow */}
-         <div
-            style={{
-               position: "absolute",
-               top: 0,
-               left: "50%",
-               transform: "translateX(-50%)",
-               width: "60%",
-               height: 1,
-               background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent)",
-            }}
-         />
+         <div className="section-separator" />
 
          <div className="section">
             <div ref={titleRef}>
                <motion.p
-                  className="section-tag"
+                  className="section-label"
                   initial={{ opacity: 0, y: 12 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.4 }}
                >
-                  &gt; whoami
+                  About
                </motion.p>
                <motion.h2
                   className="section-title"
@@ -118,162 +41,237 @@ export default function AboutSection() {
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.1, duration: 0.5 }}
                >
-                  About{" "}
-                  <span className="gradient-text">Me</span>
+                  Get to know{" "}
+                  <span className="gradient-text">me</span>
                </motion.h2>
             </div>
 
+            {/* Bento Grid */}
             <div
                style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-                  gap: "3rem",
+                  gridTemplateColumns: "repeat(12, 1fr)",
+                  gap: "1.25rem",
                   marginTop: "3rem",
                }}
             >
-               {/* Bio */}
+               {/* Bio Card — spans 7 columns */}
                <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.2, duration: 0.6 }}
-                  style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
+                  className="glass"
+                  style={{
+                     gridColumn: "span 7",
+                     borderRadius: "1.5rem",
+                     padding: "2rem",
+                     display: "flex",
+                     flexDirection: "column",
+                     gap: "1.25rem",
+                  }}
                >
-                  {/* Avatar placeholder */}
-                  <div
-                     style={{
-                        width: 80,
-                        height: 80,
-                        borderRadius: "50%",
-                        background: "linear-gradient(135deg, #6366f1, #22d3ee)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: "1.8rem",
-                        fontWeight: 800,
-                        fontFamily: "'Space Grotesk', sans-serif",
-                        color: "#fff",
-                        boxShadow: "0 0 30px rgba(99,102,241,0.4)",
-                        flexShrink: 0,
-                     }}
-                  >
-                     JA
-                  </div>
-
-                  <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-                     <p
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.25rem" }}>
+                     <div
                         style={{
-                           color: "var(--text-secondary)",
-                           lineHeight: 1.8,
-                           fontSize: "0.95rem",
+                           width: 48,
+                           height: 48,
+                           borderRadius: "0.75rem",
+                           background: "linear-gradient(135deg, var(--accent-primary), var(--accent-teal))",
+                           display: "flex",
+                           alignItems: "center",
+                           justifyContent: "center",
+                           fontSize: "1.25rem",
+                           fontWeight: 800,
+                           fontFamily: "'Syne', sans-serif",
+                           color: "#fff",
+                           flexShrink: 0,
                         }}
                      >
-                        I&apos;m a <strong style={{ color: "var(--text-primary)" }}>Computer Applications graduate</strong> currently pursuing my MCA, passionate about crafting robust full-stack applications that solve real-world problems.
-                     </p>
-                     <p
-                        style={{
-                           color: "var(--text-secondary)",
-                           lineHeight: 1.8,
-                           fontSize: "0.95rem",
-                        }}
-                     >
-                        From <strong style={{ color: "var(--accent-cyan)" }}>blockchain-powered DApps</strong> to <strong style={{ color: "var(--accent-primary)" }}>AI-driven systems</strong>, I love exploring the edges of technology. Internship experience at{" "}
-                        <strong style={{ color: "var(--text-primary)" }}>Xmigrate</strong> sharpened my skills in real-world software delivery.
-                     </p>
-                     <p
-                        style={{
-                           color: "var(--text-secondary)",
-                           lineHeight: 1.8,
-                           fontSize: "0.95rem",
-                        }}
-                     >
-                        Currently open to exciting roles where I can contribute and grow.
-                     </p>
-                  </div>
-
-                  {/* Stat chips */}
-                  <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                     {[
-                        { label: "Projects", value: "4+" },
-                        { label: "Internship", value: "1" },
-
-                     ].map((stat) => (
-                        <div
-                           key={stat.label}
-                           className="glass"
+                        JA
+                     </div>
+                     <div>
+                        <h3
                            style={{
-                              padding: "0.75rem 1.25rem",
-                              borderRadius: "0.75rem",
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "0.1rem",
+                              fontFamily: "'Syne', 'Space Grotesk', sans-serif",
+                              fontSize: "1.1rem",
+                              fontWeight: 700,
+                              color: "var(--text-primary)",
                            }}
                         >
-                           <span
-                              className="gradient-text"
-                              style={{
-                                 fontSize: "1.4rem",
-                                 fontWeight: 800,
-                                 fontFamily: "'Space Grotesk', sans-serif",
-                              }}
-                           >
-                              {stat.value}
-                           </span>
-                           <span
-                              style={{
-                                 fontFamily: "'Fira Code', monospace",
-                                 fontSize: "0.65rem",
-                                 letterSpacing: "0.1em",
-                                 color: "var(--text-muted)",
-                                 textTransform: "uppercase",
-                              }}
-                           >
-                              {stat.label}
-                           </span>
-                        </div>
-                     ))}
+                           Who am I?
+                        </h3>
+                     </div>
                   </div>
+
+                  <p
+                     style={{
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.85,
+                        fontSize: "0.92rem",
+                     }}
+                  >
+                     I&apos;m a <strong style={{ color: "var(--text-primary)" }}>Computer Applications graduate</strong> currently pursuing my MCA, passionate about crafting robust full-stack applications that solve real-world problems.
+                  </p>
+                  <p
+                     style={{
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.85,
+                        fontSize: "0.92rem",
+                     }}
+                  >
+                     From <strong style={{ color: "var(--accent-teal)" }}>blockchain-powered DApps</strong> to <strong style={{ color: "var(--accent-primary)" }}>AI-driven systems</strong>, I love exploring the edges of technology. Internship experience at{" "}
+                     <strong style={{ color: "var(--text-primary)" }}>Xmigrate</strong> sharpened my skills in real-world software delivery.
+                  </p>
+                  <p
+                     style={{
+                        color: "var(--text-secondary)",
+                        lineHeight: 1.85,
+                        fontSize: "0.92rem",
+                     }}
+                  >
+                     Currently open to exciting roles where I can contribute and grow.
+                  </p>
                </motion.div>
 
-               {/* Skills */}
-               <div style={{ display: "none" }}>
-                  <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-                     <h3
+               {/* Profile Card — spans 5 columns */}
+               <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.35, duration: 0.6 }}
+                  style={{
+                     gridColumn: "span 5",
+                     display: "flex",
+                     alignItems: "center",
+                     justifyContent: "center",
+                  }}
+               >
+                  <ProfileCard
+                     name="Joel Antony"
+                     title="Software Developer"
+                     avatarUrl="/images/profilenew.png"
+                     imageOffsetY={-70}
+                     showUserInfo={false}
+                     enableTilt={true}
+                     enableMobileTilt={false}
+                     onContactClick={() => { document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
+                     behindGlowColor="rgba(139, 92, 246, 0.5)"
+                     behindGlowEnabled
+                     innerGradient="linear-gradient(145deg, #2a1a4e8c 0%, #2dd4bf33 100%)"
+                  />
+               </motion.div>
+
+               {/* Stats Cards — span 4 each */}
+               {STATS.map((stat, i) => (
+                  <motion.div
+                     key={stat.label}
+                     initial={{ opacity: 0, y: 20 }}
+                     animate={inView ? { opacity: 1, y: 0 } : {}}
+                     transition={{ delay: 0.4 + i * 0.1, duration: 0.5 }}
+                     className="glass gradient-border"
+                     style={{
+                        gridColumn: "span 4",
+                        borderRadius: "1.25rem",
+                        padding: "1.5rem",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "0.5rem",
+                        textAlign: "center",
+                        alignItems: "center",
+                        transition: "transform 0.3s ease",
+                        cursor: "default",
+                     }}
+                     onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                     }}
+                     onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLElement).style.transform = "";
+                     }}
+                  >
+                     <span style={{ fontSize: "1.5rem" }}>{stat.icon}</span>
+                     <span
+                        className="gradient-text"
                         style={{
-                           fontFamily: "'Space Grotesk', sans-serif",
-                           fontSize: "0.8rem",
-                           fontWeight: 600,
-                           letterSpacing: "0.15em",
-                           textTransform: "uppercase",
-                           color: "var(--text-muted)",
-                           marginBottom: "0.25rem",
+                           fontSize: "1.8rem",
+                           fontWeight: 800,
+                           fontFamily: "'Syne', sans-serif",
                         }}
                      >
-                        Technical Proficiency
-                     </h3>
-                     {SKILLS.map((skill, i) => (
-                        <SkillBar key={skill.name} {...skill} index={i} />
-                     ))}
-                  </div>
-               </div>
+                        {stat.value}
+                     </span>
+                     <span
+                        style={{
+                           fontFamily: "'Fira Code', monospace",
+                           fontSize: "0.65rem",
+                           letterSpacing: "0.1em",
+                           color: "var(--text-muted)",
+                           textTransform: "uppercase",
+                        }}
+                     >
+                        {stat.label}
+                     </span>
+                  </motion.div>
+               ))}
 
-               <ProfileCard
-                  name="Joel Antony"
-                  title="Software Developer"
-                  //   handle="itzzFirenze"
-                  //   status="Open to Work"
-                  //   contactText="Contact Me"
-                  avatarUrl="/images/profilenew.png"
-                  imageOffsetY={-70}
-                  showUserInfo={false}
-                  enableTilt={true}
-                  enableMobileTilt={false}
-                  onContactClick={() => { document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}
-                  behindGlowColor="rgba(125, 190, 255, 0.67)"
-                  behindGlowEnabled
-                  innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
-               />
+               {/* Currently Card — spans full width */}
+               <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.7, duration: 0.5 }}
+                  className="glass-subtle"
+                  style={{
+                     gridColumn: "span 12",
+                     borderRadius: "1rem",
+                     padding: "1.25rem 1.75rem",
+                     display: "flex",
+                     gap: "2rem",
+                     flexWrap: "wrap",
+                     alignItems: "center",
+                     justifyContent: "center",
+                  }}
+               >
+                  {CURRENTLY.map((item) => {
+                     const Icon = item.icon;
+                     return (
+                        <div
+                           key={item.text}
+                           style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "0.5rem",
+                              color: item.color,
+                           }}
+                        >
+                           <Icon size={16} />
+                           <span
+                              style={{
+                                 fontFamily: "'Space Grotesk', sans-serif",
+                                 fontSize: "0.85rem",
+                                 fontWeight: 500,
+                              }}
+                           >
+                              {item.text}
+                           </span>
+                        </div>
+                     );
+                  })}
+               </motion.div>
             </div>
          </div>
+
+         {/* Responsive override for mobile */}
+         <style jsx>{`
+            @media (max-width: 768px) {
+               div[style*="grid-template-columns: repeat(12"] {
+                  grid-template-columns: 1fr !important;
+               }
+               div[style*="grid-column: span 7"],
+               div[style*="grid-column: span 5"],
+               div[style*="grid-column: span 4"],
+               div[style*="grid-column: span 12"] {
+                  grid-column: span 1 !important;
+               }
+            }
+         `}</style>
       </section>
    );
 }

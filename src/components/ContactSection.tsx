@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
-import { Mail } from "lucide-react";
+import { Mail, Send, X } from "lucide-react";
 
 const SOCIAL_LINKS = [
    {
@@ -14,7 +14,6 @@ const SOCIAL_LINKS = [
          </svg>
       ),
       color: "#fff",
-      bg: "rgba(255,255,255,0.08)",
    },
    {
       label: "LinkedIn",
@@ -25,19 +24,12 @@ const SOCIAL_LINKS = [
          </svg>
       ),
       color: "#60a5fa",
-      bg: "rgba(0,119,181,0.12)",
    },
    {
       label: "Email",
       href: "mailto:joelantony2107@gmail.com",
-      icon: (
-         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-         </svg>
-      ),
-      color: "#22d3ee",
-      bg: "rgba(34,211,238,0.12)",
+      icon: <Mail size={20} />,
+      color: "#2dd4bf",
    },
 ];
 
@@ -90,7 +82,7 @@ export default function ContactSection() {
             setFormStatus("error");
             setTimeout(() => setFormStatus("idle"), 3000);
          }
-      } catch (error) {
+      } catch {
          setFormStatus("error");
          setTimeout(() => setFormStatus("idle"), 3000);
       }
@@ -102,19 +94,22 @@ export default function ContactSection() {
       setTimeout(() => setCopied(false), 2000);
    };
 
+   const inputStyles: React.CSSProperties = {
+      padding: "0.9rem 1.1rem",
+      borderRadius: "0.875rem",
+      background: "rgba(255, 255, 255, 0.03)",
+      border: "1px solid rgba(255, 255, 255, 0.08)",
+      color: "#fff",
+      fontFamily: "'Space Grotesk', sans-serif",
+      fontSize: "0.9rem",
+      outline: "none",
+      width: "100%",
+      transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+   };
+
    return (
       <section id="contact" style={{ position: "relative" }}>
-         <div
-            style={{
-               position: "absolute",
-               top: 0,
-               left: "50%",
-               transform: "translateX(-50%)",
-               width: "60%",
-               height: 1,
-               background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent)",
-            }}
-         />
+         <div className="section-separator" />
 
          {/* Background glow */}
          <div
@@ -123,31 +118,40 @@ export default function ContactSection() {
                bottom: 0,
                left: "50%",
                transform: "translateX(-50%)",
-               width: 500,
-               height: 300,
-               background: "radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 70%)",
+               width: 600,
+               height: 400,
+               background: "radial-gradient(ellipse, rgba(139, 92, 246, 0.08) 0%, transparent 70%)",
                pointerEvents: "none",
             }}
          />
 
          <div className="section">
+            {/* Large CTA heading */}
             <div ref={titleRef} style={{ textAlign: "center" }}>
                <motion.p
-                  className="section-tag"
+                  className="section-label"
                   initial={{ opacity: 0, y: 12 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
-                  style={{ justifyContent: "center", display: "flex" }}
+                  style={{ justifyContent: "center" }}
                >
-                  &gt; contact --open
+                  Contact
                </motion.p>
                <motion.h2
-                  className="section-title"
                   initial={{ opacity: 0, y: 20 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.1 }}
-                  style={{ textAlign: "center" }}
+                  style={{
+                     fontFamily: "'Syne', 'Space Grotesk', sans-serif",
+                     fontSize: "clamp(2rem, 5vw, 3.5rem)",
+                     fontWeight: 800,
+                     lineHeight: 1.1,
+                     letterSpacing: "-0.03em",
+                     textAlign: "center",
+                  }}
                >
-                  Let&apos;s <span className="gradient-text">Connect</span>
+                  Let&apos;s build something{" "}
+                  <span className="gradient-text">amazing</span>{" "}
+                  together
                </motion.h2>
                <motion.p
                   initial={{ opacity: 0, y: 16 }}
@@ -156,7 +160,7 @@ export default function ContactSection() {
                   style={{
                      color: "var(--text-secondary)",
                      marginTop: "1rem",
-                     fontSize: "0.95rem",
+                     fontSize: "0.92rem",
                      maxWidth: 500,
                      margin: "1rem auto 0",
                      lineHeight: 1.7,
@@ -171,7 +175,7 @@ export default function ContactSection() {
                initial={{ opacity: 0, y: 30 }}
                animate={inView ? { opacity: 1, y: 0 } : {}}
                transition={{ delay: 0.3, duration: 0.6 }}
-               className="glass"
+               className="glass-heavy"
                style={{
                   maxWidth: 600,
                   margin: "3rem auto 0",
@@ -185,7 +189,7 @@ export default function ContactSection() {
                   <p
                      style={{
                         fontFamily: "'Fira Code', monospace",
-                        fontSize: "0.7rem",
+                        fontSize: "0.65rem",
                         letterSpacing: "0.2em",
                         color: "var(--text-muted)",
                         textTransform: "uppercase",
@@ -207,9 +211,9 @@ export default function ContactSection() {
                         href="mailto:joelantony2107@gmail.com"
                         style={{
                            fontFamily: "'Space Grotesk', sans-serif",
-                           fontSize: "1.1rem",
+                           fontSize: "1.05rem",
                            fontWeight: 600,
-                           color: "var(--accent-cyan)",
+                           color: "var(--accent-teal)",
                            textDecoration: "none",
                            transition: "opacity 0.2s",
                         }}
@@ -221,17 +225,18 @@ export default function ContactSection() {
                      <button
                         onClick={copyEmail}
                         title="Copy email"
+                        className="glass-subtle"
                         style={{
-                           background: copied ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.06)",
-                           border: `1px solid ${copied ? "rgba(16,185,129,0.4)" : "rgba(255,255,255,0.1)"}`,
                            borderRadius: "0.5rem",
                            padding: "0.25rem 0.6rem",
                            cursor: "pointer",
-                           color: copied ? "#10b981" : "var(--text-muted)",
+                           color: copied ? "#2dd4bf" : "var(--text-muted)",
                            fontFamily: "'Fira Code', monospace",
-                           fontSize: "0.65rem",
+                           fontSize: "0.62rem",
                            transition: "all 0.2s ease",
                            letterSpacing: "0.05em",
+                           background: copied ? "rgba(45, 212, 191, 0.15)" : undefined,
+                           borderColor: copied ? "rgba(45, 212, 191, 0.3)" : undefined,
                         }}
                      >
                         {copied ? "✓ Copied!" : "Copy"}
@@ -244,37 +249,37 @@ export default function ContactSection() {
                   <button
                      onClick={() => setShowForm(true)}
                      disabled={messagesSentToday >= 2}
-                     className="magnetic-btn"
+                     className="magnetic-btn gradient-border"
                      style={{
                         display: "inline-flex",
-                        padding: "0.875rem 2.5rem",
+                        padding: "0.9rem 2.5rem",
                         borderRadius: 999,
-                        background: messagesSentToday >= 2 ? "rgba(255,255,255,0.05)" : "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                        background: messagesSentToday >= 2 ? "rgba(255,255,255,0.04)" : "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
                         color: messagesSentToday >= 2 ? "var(--text-muted)" : "#fff",
                         fontFamily: "'Space Grotesk', sans-serif",
                         fontWeight: 700,
-                        fontSize: "0.9rem",
+                        fontSize: "0.88rem",
                         border: "none",
                         cursor: messagesSentToday >= 2 ? "not-allowed" : "pointer",
                         marginBottom: "2rem",
-                        boxShadow: messagesSentToday >= 2 ? "none" : "0 8px 32px rgba(99,102,241,0.45)",
-                        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                        boxShadow: messagesSentToday >= 2 ? "none" : "0 8px 32px rgba(139, 92, 246, 0.4)",
+                        transition: "transform 0.25s ease, box-shadow 0.25s ease",
                      }}
                      onMouseEnter={(e) => {
                         if (messagesSentToday < 2) {
                            (e.currentTarget as HTMLElement).style.transform = "translateY(-3px) scale(1.03)";
-                           (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 48px rgba(99,102,241,0.6)";
+                           (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 48px rgba(139, 92, 246, 0.55)";
                         }
                      }}
                      onMouseLeave={(e) => {
                         if (messagesSentToday < 2) {
                            (e.currentTarget as HTMLElement).style.transform = "";
-                           (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(99,102,241,0.45)";
+                           (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(139, 92, 246, 0.4)";
                         }
                      }}
                   >
                      <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                        {messagesSentToday >= 2 ? "Daily Limit Reached" : "Send me a Message"} <Mail size={18} />
+                        {messagesSentToday >= 2 ? "Daily Limit Reached" : "Send me a Message"} <Send size={16} />
                      </span>
                   </button>
                ) : (
@@ -290,58 +295,101 @@ export default function ContactSection() {
                   >
                      <div style={{ display: "flex", gap: "1rem" }}>
                         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                           <label htmlFor="name" style={{ fontSize: "0.85rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Name</label>
-                           <input type="text" id="name" name="name" required style={{ padding: "0.875rem 1rem", borderRadius: "0.75rem", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", outline: "none", width: "100%", transition: "border-color 0.2s" }} onFocus={(e) => e.target.style.borderColor = "var(--accent-cyan)"} onBlur={(e) => e.target.style.borderColor = "rgba(255,255,255,0.1)"} />
+                           <label htmlFor="name" style={{ fontSize: "0.82rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Name</label>
+                           <input
+                              type="text"
+                              id="name"
+                              name="name"
+                              required
+                              style={inputStyles}
+                              onFocus={(e) => {
+                                 e.target.style.borderColor = "var(--accent-primary)";
+                                 e.target.style.boxShadow = "0 0 0 3px rgba(139, 92, 246, 0.1)";
+                              }}
+                              onBlur={(e) => {
+                                 e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                                 e.target.style.boxShadow = "none";
+                              }}
+                           />
                         </div>
                         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                           <label htmlFor="email" style={{ fontSize: "0.85rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Email</label>
-                           <input type="email" id="email" name="email" required style={{ padding: "0.875rem 1rem", borderRadius: "0.75rem", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", outline: "none", width: "100%", transition: "border-color 0.2s" }} onFocus={(e) => e.target.style.borderColor = "var(--accent-cyan)"} onBlur={(e) => e.target.style.borderColor = "rgba(255,255,255,0.1)"} />
+                           <label htmlFor="email" style={{ fontSize: "0.82rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Email</label>
+                           <input
+                              type="email"
+                              id="email"
+                              name="email"
+                              required
+                              style={inputStyles}
+                              onFocus={(e) => {
+                                 e.target.style.borderColor = "var(--accent-primary)";
+                                 e.target.style.boxShadow = "0 0 0 3px rgba(139, 92, 246, 0.1)";
+                              }}
+                              onBlur={(e) => {
+                                 e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                                 e.target.style.boxShadow = "none";
+                              }}
+                           />
                         </div>
                      </div>
                      <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                        <label htmlFor="message" style={{ fontSize: "0.85rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Message</label>
-                        <textarea id="message" name="message" rows={4} required style={{ padding: "0.875rem 1rem", borderRadius: "0.75rem", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)", color: "#fff", fontFamily: "'Space Grotesk', sans-serif", outline: "none", resize: "none", width: "100%", transition: "border-color 0.2s" }} onFocus={(e) => e.target.style.borderColor = "var(--accent-cyan)"} onBlur={(e) => e.target.style.borderColor = "rgba(255,255,255,0.1)"} />
+                        <label htmlFor="message" style={{ fontSize: "0.82rem", color: "var(--text-secondary)", fontFamily: "'Space Grotesk', sans-serif" }}>Message</label>
+                        <textarea
+                           id="message"
+                           name="message"
+                           rows={4}
+                           required
+                           style={{ ...inputStyles, resize: "none" }}
+                           onFocus={(e) => {
+                              e.target.style.borderColor = "var(--accent-primary)";
+                              e.target.style.boxShadow = "0 0 0 3px rgba(139, 92, 246, 0.1)";
+                           }}
+                           onBlur={(e) => {
+                              e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                              e.target.style.boxShadow = "none";
+                           }}
+                        />
                      </div>
                      <div style={{ display: "flex", gap: "1rem" }}>
                         <button
                            type="button"
                            onClick={() => setShowForm(false)}
+                           className="glass"
                            style={{
                               padding: "0.875rem",
-                              borderRadius: "0.75rem",
-                              background: "rgba(255,255,255,0.05)",
+                              borderRadius: "0.875rem",
                               color: "var(--text-secondary)",
-                              border: "1px solid rgba(255,255,255,0.1)",
                               fontFamily: "'Space Grotesk', sans-serif",
                               fontWeight: 600,
-                              fontSize: "0.95rem",
+                              fontSize: "0.88rem",
                               cursor: "pointer",
                               transition: "all 0.2s ease",
                               flex: 1,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "0.4rem",
                            }}
                            onMouseEnter={(e) => {
-                              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.1)";
                               (e.currentTarget as HTMLElement).style.color = "#fff";
                            }}
                            onMouseLeave={(e) => {
-                              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.05)";
                               (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
                            }}
                         >
-                           Cancel
+                           <X size={16} /> Cancel
                         </button>
                         <button
                            type="submit"
                            disabled={formStatus === "submitting"}
                            style={{
                               padding: "0.875rem",
-                              borderRadius: "0.75rem",
-                              background: formStatus === "success" ? "rgba(16,185,129,0.2)" : formStatus === "error" ? "rgba(239,68,68,0.2)" : "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                              color: formStatus === "success" ? "#10b981" : formStatus === "error" ? "#ef4444" : "#fff",
-                              border: formStatus === "success" ? "1px solid rgba(16,185,129,0.4)" : formStatus === "error" ? "1px solid rgba(239,68,68,0.4)" : "none",
+                              borderRadius: "0.875rem",
+                              background: formStatus === "success" ? "rgba(45, 212, 191, 0.15)" : formStatus === "error" ? "rgba(244, 63, 94, 0.15)" : "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
+                              color: formStatus === "success" ? "var(--accent-teal)" : formStatus === "error" ? "var(--accent-rose)" : "#fff",
+                              border: formStatus === "success" ? "1px solid rgba(45, 212, 191, 0.3)" : formStatus === "error" ? "1px solid rgba(244, 63, 94, 0.3)" : "none",
                               fontFamily: "'Space Grotesk', sans-serif",
                               fontWeight: 700,
-                              fontSize: "0.95rem",
+                              fontSize: "0.88rem",
                               cursor: formStatus === "submitting" ? "not-allowed" : "pointer",
                               transition: "all 0.2s ease",
                               opacity: formStatus === "submitting" ? 0.7 : 1,
@@ -350,11 +398,12 @@ export default function ContactSection() {
                               justifyContent: "center",
                               gap: "0.5rem",
                               flex: 2,
+                              boxShadow: formStatus === "idle" ? "0 6px 20px rgba(139, 92, 246, 0.3)" : "none",
                            }}
                         >
-                           {formStatus === "idle" && "Send Message"}
+                           {formStatus === "idle" && <><Send size={16} /> Send Message</>}
                            {formStatus === "submitting" && "Sending..."}
-                           {formStatus === "success" && "Message Sent!"}
+                           {formStatus === "success" && "✓ Message Sent!"}
                            {formStatus === "error" && "Failed to Send"}
                         </button>
                      </div>
@@ -365,15 +414,15 @@ export default function ContactSection() {
                <div
                   style={{
                      height: 1,
-                     background: "rgba(255,255,255,0.06)",
+                     background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent)",
                      margin: "0 auto 1.75rem",
                      maxWidth: 200,
                   }}
                />
 
                {/* Social links */}
-               <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-                  {SOCIAL_LINKS.map((link, i) => (
+               <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap" }}>
+                  {SOCIAL_LINKS.map((link) => (
                      <motion.a
                         key={link.label}
                         href={link.href}
@@ -382,24 +431,23 @@ export default function ContactSection() {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={inView ? { opacity: 1, scale: 1 } : {}}
                         transition={{ delay: 0.1 }}
-                        whileHover={{ scale: 1.1, y: -4 }}
+                        whileHover={{ scale: 1.1, y: -3 }}
+                        className="glass gradient-border"
                         style={{
                            display: "flex",
                            alignItems: "center",
                            gap: "0.5rem",
-                           padding: "0.65rem 1.25rem",
+                           padding: "0.6rem 1.15rem",
                            borderRadius: 999,
-                           background: link.bg,
-                           border: `1px solid ${link.color}30`,
                            color: link.color,
                            textDecoration: "none",
                            fontFamily: "'Space Grotesk', sans-serif",
                            fontWeight: 600,
-                           fontSize: "0.85rem",
-                           transition: "box-shadow 0.2s ease",
+                           fontSize: "0.82rem",
+                           transition: "box-shadow 0.3s ease",
                         }}
                         onMouseEnter={(e) => {
-                           (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 24px ${link.color}30`;
+                           (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 24px ${link.color}25`;
                         }}
                         onMouseLeave={(e) => {
                            (e.currentTarget as HTMLElement).style.boxShadow = "";
@@ -411,35 +459,41 @@ export default function ContactSection() {
                   ))}
                </div>
             </motion.div>
-         </div>
 
-         {/* Footer */}
-         {/* <motion.footer
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            transition={{ delay: 0.6 }}
-            style={{
-               textAlign: "center",
-               padding: "2rem",
-               borderTop: "1px solid rgba(255,255,255,0.04)",
-               marginTop: "4rem",
-            }}
-         >
-            <p
+            {/* Footer */}
+            <motion.footer
+               initial={{ opacity: 0 }}
+               animate={inView ? { opacity: 1 } : {}}
+               transition={{ delay: 0.6 }}
                style={{
-                  fontFamily: "'Fira Code', monospace",
-                  fontSize: "0.72rem",
-                  color: "var(--text-muted)",
-                  letterSpacing: "0.08em",
+                  textAlign: "center",
+                  padding: "3rem 2rem 1rem",
+                  marginTop: "3rem",
                }}
             >
-               Designed & built by{" "}
-               <span className="gradient-text" style={{ fontWeight: 600 }}>
-                  Joel Antony
-               </span>{" "}
-               · {new Date().getFullYear()} · Made with Next.js & Framer Motion
-            </p>
-         </motion.footer> */}
+               <div
+                  style={{
+                     height: 1,
+                     background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent)",
+                     marginBottom: "2rem",
+                  }}
+               />
+               <p
+                  style={{
+                     fontFamily: "'Fira Code', monospace",
+                     fontSize: "0.68rem",
+                     color: "var(--text-muted)",
+                     letterSpacing: "0.08em",
+                  }}
+               >
+                  Designed & built by{" "}
+                  <span className="gradient-text" style={{ fontWeight: 600 }}>
+                     Joel Antony
+                  </span>{" "}
+                  · {new Date().getFullYear()} · Made with Next.js & Framer Motion
+               </p>
+            </motion.footer>
+         </div>
       </section>
    );
 }

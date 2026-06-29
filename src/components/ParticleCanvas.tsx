@@ -12,7 +12,7 @@ interface Particle {
   color: string;
 }
 
-const COLORS = ["#6366f1", "#22d3ee", "#8b5cf6", "#10b981"];
+const COLORS = ["#8b5cf6", "#2dd4bf", "#c084fc", "#f59e0b"];
 
 // Subtle floating particles in the background
 export default function ParticleCanvas() {
@@ -91,7 +91,7 @@ export default function ParticleCanvas() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = "#6366f1";
+            ctx.strokeStyle = "#8b5cf6";
             ctx.globalAlpha = (1 - dist / 120) * 0.12;
             ctx.lineWidth = 0.5;
             ctx.stroke();

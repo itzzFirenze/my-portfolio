@@ -1,77 +1,131 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
+import { ArrowRight, ChevronDown } from "lucide-react";
 
-// Floating UI element that follows the mouse with spring physics (antigravity effect)
-function FloatingOrb({
-   size,
-   color,
-   initial,
-   delay,
-}: {
-   size: number;
-   color: string;
-   initial: { x: number; y: number };
-   delay: number;
-}) {
-   const x = useMotionValue(initial.x);
-   const y = useMotionValue(initial.y);
-   const springX = useSpring(x, { stiffness: 30, damping: 20 });
-   const springY = useSpring(y, { stiffness: 30, damping: 20 });
+const ROLES = [
+   "Full Stack Developer",
+   "MERN Specialist",
+   "Web3 Explorer",
+   "AI Enthusiast",
+];
+
+function MeshGradientOrb() {
+   const x = useMotionValue(0);
+   const y = useMotionValue(0);
+   const springX = useSpring(x, { stiffness: 20, damping: 25 });
+   const springY = useSpring(y, { stiffness: 20, damping: 25 });
 
    useEffect(() => {
       const onMouseMove = (e: MouseEvent) => {
-         // Subtle attraction toward cursor (not full follow, just a drift)
-         const dx = e.clientX - window.innerWidth / 2;
-         const dy = e.clientY - window.innerHeight / 2;
-         x.set(initial.x + dx * 0.04);
-         y.set(initial.y + dy * 0.04);
+         const dx = (e.clientX - window.innerWidth / 2) / window.innerWidth;
+         const dy = (e.clientY - window.innerHeight / 2) / window.innerHeight;
+         x.set(dx * 50);
+         y.set(dy * 50);
       };
       window.addEventListener("mousemove", onMouseMove);
       return () => window.removeEventListener("mousemove", onMouseMove);
-   }, [initial.x, initial.y, x, y]);
+   }, [x, y]);
 
    return (
       <motion.div
          style={{
             position: "absolute",
-            width: size,
-            height: size,
+            right: "-5%",
+            top: "50%",
+            translateY: "-50%",
+            width: "clamp(300px, 45vw, 600px)",
+            height: "clamp(300px, 45vw, 600px)",
             borderRadius: "50%",
-            background: color,
-            filter: "blur(1px)",
+            background: `
+               radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.25) 0%, transparent 50%),
+               radial-gradient(circle at 70% 60%, rgba(45, 212, 191, 0.18) 0%, transparent 50%),
+               radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.12) 0%, transparent 60%)
+            `,
+            filter: "blur(60px)",
+            pointerEvents: "none",
             x: springX,
             y: springY,
-            opacity: 0.85,
-         }}
-         animate={{
-            y: [initial.y, initial.y - 18, initial.y],
-            rotate: [0, 5, -3, 0],
-         }}
-         transition={{
-            duration: 6 + delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay,
          }}
       />
    );
 }
 
-// Animated text that reveals characters one by one
-function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
+function RoleRotator() {
+   const [index, setIndex] = useState(0);
+
+   useEffect(() => {
+      const interval = setInterval(() => {
+         setIndex((prev) => (prev + 1) % ROLES.length);
+      }, 2800);
+      return () => clearInterval(interval);
+   }, []);
+
+   return (
+      <span
+         style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.25rem",
+            height: "1.6em",
+            overflow: "hidden",
+            verticalAlign: "bottom",
+         }}
+      >
+         <AnimatePresence mode="wait">
+            <motion.span
+               key={ROLES[index]}
+               initial={{ y: 30, opacity: 0, filter: "blur(6px)" }}
+               animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+               exit={{ y: -30, opacity: 0, filter: "blur(6px)" }}
+               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+               style={{
+                  display: "inline-block",
+                  background: "linear-gradient(135deg, var(--accent-primary), var(--accent-teal))",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                  fontWeight: 600,
+               }}
+            >
+               {ROLES[index]}
+            </motion.span>
+         </AnimatePresence>
+         <motion.span
+            animate={{ opacity: [1, 0, 1] }}
+            transition={{ duration: 1, repeat: Infinity }}
+            style={{
+               display: "inline-block",
+               width: "2px",
+               height: "1.2em",
+               background: "var(--accent-primary)",
+               marginLeft: "2px",
+            }}
+         />
+      </span>
+   );
+}
+
+// Animated text that reveals characters with stagger
+function RevealText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
    const chars = text.split("");
    return (
-      <span aria-label={text}>
+      <span aria-label={text} className={className}>
          {chars.map((ch, i) => (
             <motion.span
                key={i}
-               initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+               initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-               transition={{ delay: delay + i * 0.04, duration: 0.4, ease: "easeOut" }}
-               style={{ display: "inline-block", whiteSpace: ch === " " ? "pre" : undefined }}
+               transition={{
+                  delay: delay + i * 0.035,
+                  duration: 0.5,
+                  ease: [0.22, 1, 0.36, 1],
+               }}
+               style={{
+                  display: "inline-block",
+                  whiteSpace: ch === " " ? "pre" : undefined,
+               }}
             >
                {ch}
             </motion.span>
@@ -82,20 +136,6 @@ function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
 
 export default function HeroSection() {
    const sectionRef = useRef<HTMLElement>(null);
-   const [mouseXY, setMouseXY] = useState({ x: 0, y: 0 });
-
-   useEffect(() => {
-      const onMove = (e: MouseEvent) => {
-         if (!sectionRef.current) return;
-         const rect = sectionRef.current.getBoundingClientRect();
-         setMouseXY({
-            x: (e.clientX - rect.width / 2) / rect.width,
-            y: (e.clientY - rect.height / 2) / rect.height,
-         });
-      };
-      window.addEventListener("mousemove", onMove);
-      return () => window.removeEventListener("mousemove", onMove);
-   }, []);
 
    const scrollToProjects = () =>
       document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
@@ -110,122 +150,47 @@ export default function HeroSection() {
             position: "relative",
             minHeight: "100svh",
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
             overflow: "hidden",
-            textAlign: "center",
-            padding: "0 1.5rem",
+            padding: "0 clamp(1.5rem, 5vw, 4rem)",
          }}
       >
-         {/* ─── Background radial glow ─── */}
+         {/* Background radial glow */}
          <div
             style={{
                position: "absolute",
                inset: 0,
                background:
-                  "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(99,102,241,0.12) 0%, transparent 70%)",
+                  "radial-gradient(ellipse 80% 60% at 30% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 70%)",
                pointerEvents: "none",
             }}
          />
-         {/* Mouse-parallax radial */}
-         <motion.div
+
+         {/* Mesh gradient orb — right side visual */}
+         <MeshGradientOrb />
+
+         {/* Main content — left aligned */}
+         <div
             style={{
-               position: "absolute",
-               width: 600,
-               height: 600,
-               borderRadius: "50%",
-               background:
-                  "radial-gradient(circle, rgba(34,211,238,0.07) 0%, transparent 70%)",
-               pointerEvents: "none",
-               left: "50%",
-               top: "50%",
-               translateX: "-50%",
-               translateY: "-50%",
+               position: "relative",
+               zIndex: 2,
+               maxWidth: 720,
+               width: "100%",
             }}
-            animate={{
-               x: mouseXY.x * 60,
-               y: mouseXY.y * 60,
-            }}
-            transition={{ type: "spring", stiffness: 40, damping: 30 }}
-         />
-
-         {/* ─── Floating orbs ─── */}
-         <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-            <FloatingOrb
-               size={48} color="rgba(99,102,241,0.6)"
-               initial={{ x: -200, y: -100 }} delay={0}
-            />
-            <FloatingOrb
-               size={24} color="rgba(34,211,238,0.7)"
-               initial={{ x: 220, y: -140 }} delay={1.2}
-            />
-            <FloatingOrb
-               size={36} color="rgba(139,92,246,0.5)"
-               initial={{ x: -280, y: 80 }} delay={0.6}
-            />
-            <FloatingOrb
-               size={18} color="rgba(16,185,129,0.7)"
-               initial={{ x: 300, y: 120 }} delay={2}
-            />
-            <FloatingOrb
-               size={60} color="rgba(99,102,241,0.15)"
-               initial={{ x: 180, y: 160 }} delay={0.3}
-            />
-            <FloatingOrb
-               size={14} color="rgba(34,211,238,0.8)"
-               initial={{ x: -160, y: 160 }} delay={1.8}
-            />
-
-            {/* Floating code tags */}
-            {[
-               { text: "<React />", x: "8%", y: "22%", delay: 0.4 },
-               { text: "{ MERN }", x: "80%", y: "18%", delay: 0.9 },
-               { text: "blockchain", x: "85%", y: "70%", delay: 1.4 },
-               { text: "next.js", x: "5%", y: "72%", delay: 0.7 },
-               { text: "AI / ML", x: "50%", y: "88%", delay: 1.1 },
-            ].map((tag) => (
-               <motion.div
-                  key={tag.text}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 0.35, y: 0 }}
-                  transition={{ delay: tag.delay + 1, duration: 0.8 }}
-                  style={{
-                     position: "absolute",
-                     left: tag.x,
-                     top: tag.y,
-                     fontFamily: "'Fira Code', monospace",
-                     fontSize: "0.7rem",
-                     color: "var(--accent-cyan)",
-                     background: "rgba(34,211,238,0.06)",
-                     border: "1px solid rgba(34,211,238,0.15)",
-                     padding: "0.25rem 0.6rem",
-                     borderRadius: "0.375rem",
-                     backdropFilter: "blur(4px)",
-                     userSelect: "none",
-                     animation: `float-gentle ${5 + parseFloat(tag.delay.toString())}s ease-in-out infinite`,
-                  }}
-               >
-                  {tag.text}
-               </motion.div>
-            ))}
-         </div>
-
-         {/* ─── Main content ─── */}
-         <div style={{ position: "relative", zIndex: 2, maxWidth: 800 }}>
-            {/* Role badge */}
+         >
+            {/* Status badge */}
             <motion.div
-               initial={{ opacity: 0, scale: 0.8 }}
-               animate={{ opacity: 1, scale: 1 }}
-               transition={{ delay: 0.3, duration: 0.5 }}
+               initial={{ opacity: 0, x: -20 }}
+               animate={{ opacity: 1, x: 0 }}
+               transition={{ delay: 0.4, duration: 0.5 }}
                style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.5rem",
                   padding: "0.35rem 1rem",
                   borderRadius: 999,
-                  background: "rgba(99,102,241,0.1)",
-                  border: "1px solid rgba(99,102,241,0.25)",
+                  background: "rgba(139, 92, 246, 0.08)",
+                  border: "1px solid rgba(139, 92, 246, 0.2)",
                   marginBottom: "2rem",
                }}
             >
@@ -234,91 +199,95 @@ export default function HeroSection() {
                      width: 6,
                      height: 6,
                      borderRadius: "50%",
-                     background: "#10b981",
+                     background: "#2dd4bf",
                      display: "block",
-                     boxShadow: "0 0 8px #10b981",
+                     boxShadow: "0 0 10px #2dd4bf",
                      animation: "pulse-glow 2s ease-in-out infinite",
                   }}
                />
                <span
                   style={{
                      fontFamily: "'Fira Code', monospace",
-                     fontSize: "0.7rem",
+                     fontSize: "0.68rem",
                      letterSpacing: "0.15em",
-                     color: "var(--accent-primary)",
+                     color: "var(--accent-secondary)",
+                     textTransform: "uppercase",
                   }}
                >
                   Available for opportunities
                </span>
             </motion.div>
 
-            {/* Headline */}
+            {/* Headline — editorial treatment */}
             <h1
                style={{
-                  fontSize: "clamp(2.8rem, 8vw, 5.5rem)",
-                  fontWeight: 900,
-                  lineHeight: 1.05,
+                  fontFamily: "'Syne', 'Space Grotesk', sans-serif",
+                  fontSize: "clamp(3rem, 8vw, 5.5rem)",
+                  fontWeight: 800,
+                  lineHeight: 1.0,
                   letterSpacing: "-0.04em",
-                  marginTop: "1rem",
-                  marginBottom: "-1rem",
-                  fontFamily: "'Space Grotesk', sans-serif",
+                  marginBottom: "0.5rem",
                }}
             >
-               <TypewriterText text="Hi, I'm Joel" delay={0.5} />
+               <RevealText text="JOEL" delay={0.5} />
                <br />
-               <span className="gradient-text">
-                  <TypewriterText text="Antony." delay={1.2} />
+               <span
+                  style={{
+                     WebkitTextStroke: "1.5px var(--text-primary)",
+                     WebkitTextFillColor: "transparent",
+                  }}
+               >
+                  <RevealText text="ANTONY" delay={0.8} />
                </span>
             </h1>
 
-            {/* Subtitle */}
+            {/* Role rotator */}
             <motion.p
                initial={{ opacity: 0, y: 16 }}
                animate={{ opacity: 1, y: 0 }}
-               transition={{ delay: 2.0, duration: 0.6 }}
+               transition={{ delay: 1.6, duration: 0.6 }}
                style={{
-                  fontSize: "clamp(1rem, 3vw, 1.3rem)",
+                  fontSize: "clamp(1rem, 2.5vw, 1.25rem)",
                   color: "var(--text-secondary)",
                   fontWeight: 400,
                   marginBottom: "2.5rem",
                   fontFamily: "'Space Grotesk', sans-serif",
-                  letterSpacing: "0.01em",
                }}
             >
-               Full Stack Developer
+               <RoleRotator />
             </motion.p>
 
             {/* CTA Buttons */}
             <motion.div
                initial={{ opacity: 0, y: 20 }}
                animate={{ opacity: 1, y: 0 }}
-               transition={{ delay: 2.3, duration: 0.6 }}
-               style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}
+               transition={{ delay: 2.0, duration: 0.6 }}
+               style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
             >
                <button
                   onClick={scrollToProjects}
-                  className="magnetic-btn"
+                  className="magnetic-btn gradient-border"
                   style={{
-                     padding: "0.875rem 2rem",
+                     padding: "0.9rem 2rem",
                      borderRadius: 999,
-                     background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                     background: "linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(192, 132, 252, 0.9))",
                      color: "#fff",
                      fontFamily: "'Space Grotesk', sans-serif",
                      fontWeight: 700,
-                     fontSize: "0.9rem",
-                     letterSpacing: "0.04em",
+                     fontSize: "0.88rem",
+                     letterSpacing: "0.03em",
                      border: "none",
                      cursor: "pointer",
-                     boxShadow: "0 8px 32px rgba(99,102,241,0.45), 0 0 0 0 rgba(99,102,241,0)",
-                     transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                     boxShadow: "0 8px 32px rgba(139, 92, 246, 0.4)",
+                     transition: "transform 0.25s ease, box-shadow 0.25s ease",
                   }}
                   onMouseEnter={(e) => {
-                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.05)";
-                     (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 12px 40px rgba(99,102,241,0.6)";
+                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.05) translateY(-2px)";
+                     (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 16px 48px rgba(139, 92, 246, 0.55)";
                   }}
                   onMouseLeave={(e) => {
-                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
-                     (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 32px rgba(99,102,241,0.45)";
+                     (e.currentTarget as HTMLButtonElement).style.transform = "";
+                     (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 8px 32px rgba(139, 92, 246, 0.4)";
                   }}
                >
                   <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -328,28 +297,30 @@ export default function HeroSection() {
 
                <button
                   onClick={scrollToContact}
-                  className="magnetic-btn"
+                  className="magnetic-btn glass-subtle"
                   style={{
-                     padding: "0.875rem 2rem",
+                     padding: "0.9rem 2rem",
                      borderRadius: 999,
-                     background: "transparent",
+                     background: "rgba(255, 255, 255, 0.04)",
                      color: "var(--text-primary)",
                      fontFamily: "'Space Grotesk', sans-serif",
                      fontWeight: 700,
-                     fontSize: "0.9rem",
-                     letterSpacing: "0.04em",
-                     border: "1.5px solid rgba(255,255,255,0.12)",
+                     fontSize: "0.88rem",
+                     letterSpacing: "0.03em",
+                     border: "1.5px solid rgba(255, 255, 255, 0.1)",
                      cursor: "pointer",
-                     backdropFilter: "blur(10px)",
-                     transition: "transform 0.2s ease, border-color 0.2s ease",
+                     backdropFilter: "blur(12px)",
+                     transition: "transform 0.25s ease, border-color 0.3s ease, background 0.3s ease",
                   }}
                   onMouseEnter={(e) => {
-                     (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(99,102,241,0.5)";
-                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.05)";
+                     (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(139, 92, 246, 0.4)";
+                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1.05) translateY(-2px)";
+                     (e.currentTarget as HTMLButtonElement).style.background = "rgba(139, 92, 246, 0.08)";
                   }}
                   onMouseLeave={(e) => {
-                     (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.12)";
-                     (e.currentTarget as HTMLButtonElement).style.transform = "scale(1)";
+                     (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255, 255, 255, 0.1)";
+                     (e.currentTarget as HTMLButtonElement).style.transform = "";
+                     (e.currentTarget as HTMLButtonElement).style.background = "rgba(255, 255, 255, 0.04)";
                   }}
                >
                   Contact Me
@@ -357,11 +328,11 @@ export default function HeroSection() {
             </motion.div>
          </div>
 
-         {/* ─── Scroll indicator ─── */}
+         {/* Scroll indicator — bottom center */}
          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 3, duration: 0.8 }}
+            transition={{ delay: 2.8, duration: 0.8 }}
             style={{
                position: "absolute",
                bottom: "2rem",
@@ -370,42 +341,15 @@ export default function HeroSection() {
                display: "flex",
                flexDirection: "column",
                alignItems: "center",
-               gap: "0.5rem",
+               gap: "0.4rem",
                zIndex: 2,
             }}
          >
-            <span
-               style={{
-                  fontFamily: "'Fira Code', monospace",
-                  fontSize: "0.65rem",
-                  letterSpacing: "0.2em",
-                  color: "var(--text-muted)",
-                  textTransform: "uppercase",
-               }}
-            >
-               scroll
-            </span>
             <motion.div
-               animate={{ y: [0, 8, 0] }}
-               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-               style={{
-                  width: 24,
-                  height: 40,
-                  borderRadius: 12,
-                  border: "1.5px solid rgba(255,255,255,0.15)",
-                  display: "flex",
-                  justifyContent: "center",
-                  paddingTop: 6,
-               }}
+               animate={{ y: [0, 6, 0] }}
+               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
             >
-               <div
-                  style={{
-                     width: 3,
-                     height: 8,
-                     borderRadius: 999,
-                     background: "var(--accent-cyan)",
-                  }}
-               />
+               <ChevronDown size={20} style={{ color: "var(--text-muted)", opacity: 0.6 }} />
             </motion.div>
          </motion.div>
       </section>
