@@ -5,7 +5,7 @@ export interface Project {
    title: string;
    description: string;
    tech: string[];
-   iconName: "Blocks" | "Pizza" | "Bot" | "ShoppingCart" | "Globe";
+   iconName: "Blocks" | "Pizza" | "Bot" | "ShoppingCart" | "Globe" | "Trophy";
    icon: React.ElementType | string;
    logoSize?: number;
    gradient: string;
@@ -35,6 +35,37 @@ export const PROJECTS: Project[] = [
          "AI-powered automated grading",
          "Plagiarism & cheat detection",
          "Detailed performance analytics dashboard",
+      ],
+   },
+   {
+      slug: "pitwall",
+      title: "F1 Telemetry & Analytics Dashboard",
+      description:
+         "A Formula 1 analytics platform featuring telemetry visualization, race replays, circuit exploration, driver comparisons, and championship insights.",
+      tech: [
+         "React",
+         "TypeScript",
+         "Tailwind CSS",
+         "Framer Motion",
+         "Java Spring Boot",
+         "OpenF1 API",
+         "Jolpica API"
+      ],
+      iconName: "Trophy",
+      icon: "/logo/pitwall-logo.png",
+      logoSize: 45,
+      gradient: "linear-gradient(135deg, #dc2626, #f59e0b)",
+      liveUrl: "https://f1-dashboard-six-sage.vercel.app/",
+      githubUrl: "https://github.com/itzzFirenze/f1-dashboard.git",
+      longDescription:
+         "Pitwall is a Formula 1 telemetry and analytics platform designed to provide a deeper understanding of race performance beyond traditional standings and results. The application combines telemetry visualization, interactive race replays, circuit intelligence, driver and constructor insights, and advanced performance analytics into a unified dashboard experience.",
+      features: [
+         "Driver vs Driver telemetry battles with speed, throttle, brake, RPM, gear, and DRS comparisons",
+         "Interactive race replay system with SVG track maps and playback controls",
+         "Circuit explorer featuring DRS zones, sectors, speed traps, and corner information",
+         "Head-to-head driver and constructor performance comparisons",
+         "Detailed driver and team profiles with historical and seasonal insights",
+         "Race analytics dashboard with consistency and performance tracking",
       ],
    },
    {

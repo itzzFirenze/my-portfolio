@@ -2,8 +2,275 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ExternalLink, GitBranch, ChevronRight } from "lucide-react";
+import { ExternalLink, GitBranch, ChevronRight, ArrowRight } from "lucide-react";
 import { Project, PROJECTS } from "@/data/projects";
+
+function RecentProjectBanner({ project }: { project: Project }) {
+   const ref = useRef<HTMLDivElement>(null);
+   const inView = useInView(ref, { once: true, margin: "-80px" });
+
+   return (
+      <motion.div
+         ref={ref}
+         initial={{ opacity: 0, y: 24 }}
+         animate={inView ? { opacity: 1, y: 0 } : {}}
+         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+         className="panel panel-hover"
+         style={{
+            borderRadius: "var(--radius-md)",
+            overflow: "hidden",
+            marginBottom: "1.25rem",
+         }}
+      >
+         {/* Header */}
+         <div
+            style={{
+               display: "flex",
+               alignItems: "center",
+               gap: "0.6rem",
+               padding: "0.65rem 1.25rem",
+               borderBottom: "1px solid var(--hairline)",
+               background: "var(--bg-secondary)",
+            }}
+         >
+            <span
+               className="mono-label"
+               style={{
+                  color: "var(--accent-teal)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.35rem",
+               }}
+            >
+               <span
+                  style={{
+                     width: 6,
+                     height: 6,
+                     borderRadius: "50%",
+                     background: "var(--accent-teal)",
+                     animation: "status-pulse 2s ease-in-out infinite",
+                  }}
+               />
+               most recent
+            </span>
+
+            <span className="mono-label">/ {project.slug}</span>
+         </div>
+
+         {/* Main content */}
+         <div className="recent-project-grid">
+            {/* Left — project info */}
+            <div
+               style={{
+                  padding: "2rem 2.25rem",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "1rem",
+               }}
+            >
+               <div
+                  style={{
+                     display: "flex",
+                     alignItems: "center",
+                     gap: "0.75rem",
+                  }}
+               >
+                  <div
+                     className="bracketed"
+                     style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: "var(--radius-sm)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        overflow: "hidden",
+                        background: "var(--bg-elevated)",
+                        flexShrink: 0,
+                     }}
+                  >
+                     {typeof project.icon === "string" ? (
+                        <img
+                           src={project.icon}
+                           alt=""
+                           width={project.logoSize || 28}
+                           height={project.logoSize || 28}
+                           style={{ objectFit: "contain" }}
+                        />
+                     ) : null}
+                  </div>
+
+                  <h3
+                     style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "1.25rem",
+                        fontWeight: 800,
+                        textTransform: "uppercase",
+                     }}
+                  >
+                     {project.title}
+                  </h3>
+               </div>
+
+               <p
+                  style={{
+                     color: "var(--text-secondary)",
+                     fontSize: "0.88rem",
+                     lineHeight: 1.7,
+                     maxWidth: 620,
+                  }}
+               >
+                  {project.longDescription || project.description}
+               </p>
+
+               {/* Tech stack */}
+               <div>
+                  <div
+                     className="mono-label"
+                     style={{
+                        marginBottom: "0.65rem",
+                     }}
+                  >
+                     // tech stack
+                  </div>
+
+                  <div
+                     style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "0.4rem",
+                     }}
+                  >
+                     {project.tech.map((t) => (
+                        <span
+                           key={t}
+                           className="mono-label panel-subtle"
+                           style={{
+                              padding: "0.25rem 0.6rem",
+                              borderRadius: 3,
+                              color: "var(--accent-teal)",
+                           }}
+                        >
+                           {t}
+                        </span>
+                     ))}
+                  </div>
+               </div>
+
+               {/* Buttons */}
+               <div
+                  style={{
+                     display: "flex",
+                     gap: "0.75rem",
+                     marginTop: "0.35rem",
+                  }}
+               >
+                  <a
+                     href={project.liveUrl}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="btn-solid"
+                     style={{
+                        padding: "0.6rem 1.3rem",
+                        fontSize: "0.78rem",
+                     }}
+                  >
+                     Live demo <ExternalLink size={13} />
+                  </a>
+
+                  <a
+                     href={project.githubUrl}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="btn-ghost"
+                     style={{
+                        padding: "0.6rem 1.3rem",
+                        fontSize: "0.78rem",
+                     }}
+                  >
+                     <GitBranch size={13} /> Source
+                  </a>
+               </div>
+            </div>
+
+            {/* Right — key features */}
+            <div
+               style={{
+                  padding: "2rem 2.25rem",
+                  borderLeft: "1px solid var(--hairline)",
+                  background: "rgba(237,235,230,0.015)",
+               }}
+            >
+               <div
+                  className="mono-label"
+                  style={{ marginBottom: "1rem" }}
+               >
+                  // key features
+               </div>
+
+               <div
+                  style={{
+                     display: "flex",
+                     flexDirection: "column",
+                  }}
+               >
+                  {project.features.map((f, i) => (
+                     <div
+                        key={i}
+                        style={{
+                           display: "flex",
+                           alignItems: "baseline",
+                           gap: "0.75rem",
+                           padding: "0.6rem 0",
+                           borderBottom:
+                              i < project.features.length - 1
+                                 ? "1px solid var(--hairline)"
+                                 : "none",
+                        }}
+                     >
+                        <span
+                           className="mono-label"
+                           style={{
+                              color: "var(--accent-primary)",
+                           }}
+                        >
+                           {String(i + 1).padStart(2, "0")}
+                        </span>
+
+                        <span
+                           style={{
+                              fontSize: "0.84rem",
+                              color: "var(--text-secondary)",
+                           }}
+                        >
+                           {f}
+                        </span>
+                     </div>
+                  ))}
+               </div>
+            </div>
+         </div>
+
+         <style jsx>{`
+            .recent-project-grid {
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+            }
+
+            @media (max-width: 768px) {
+               .recent-project-grid {
+                  grid-template-columns: 1fr;
+               }
+
+               .recent-project-grid > div:last-child {
+                  border-left: none !important;
+                  border-top: 1px solid var(--hairline);
+               }
+            }
+         `}</style>
+      </motion.div>
+   );
+}
 
 function FeaturedProjectCard({ project }: { project: Project }) {
    const ref = useRef<HTMLDivElement>(null);
@@ -12,224 +279,111 @@ function FeaturedProjectCard({ project }: { project: Project }) {
    return (
       <motion.div
          ref={ref}
-         initial={{ opacity: 0, y: 40 }}
+         initial={{ opacity: 0, y: 32 }}
          animate={inView ? { opacity: 1, y: 0 } : {}}
-         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-         className="glass gradient-border"
-         style={{
-            borderRadius: "1.75rem",
-            padding: "2.5rem",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "2.5rem",
-            alignItems: "center",
-            transition: "transform 0.4s ease",
-         }}
-         onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
-         }}
-         onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.transform = "";
-         }}
+         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+         className="panel"
+         style={{ borderRadius: "var(--radius-md)", overflow: "hidden" }}
       >
-         {/* Left — text content */}
-         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-               <div
-                  style={{
-                     width: 52,
-                     height: 52,
-                     borderRadius: "1rem",
-                     background: project.gradient,
-                     display: "flex",
-                     alignItems: "center",
-                     justifyContent: "center",
-                     boxShadow: "0 8px 24px rgba(0, 0, 0, 0.3)",
-                     flexShrink: 0,
-                     overflow: "hidden",
-                  }}
-               >
-                  {typeof project.icon === "string" ? (
-                     <img src={project.icon} alt="" width={project.logoSize || 32} height={project.logoSize || 32} style={{ objectFit: "contain" }} />
-                  ) : null}
-               </div>
-               <div>
-                  <span
+         <div
+            style={{
+               display: "flex",
+               alignItems: "center",
+               gap: "0.6rem",
+               padding: "0.75rem 1.25rem",
+               borderBottom: "1px solid var(--hairline)",
+               background: "var(--bg-secondary)",
+            }}
+         >
+            <span className="mono-label" style={{ color: "var(--accent-primary)" }}>
+               ★ featured
+            </span>
+            <span className="mono-label">/ {project.slug}</span>
+         </div>
+
+         <div
+            style={{
+               display: "grid",
+               gridTemplateColumns: "1fr 1fr",
+               gap: "0",
+            }}
+            className="featured-grid"
+         >
+            {/* Left */}
+            <div style={{ padding: "2.25rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+               <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                  <div
+                     className="bracketed"
                      style={{
-                        fontFamily: "'Fira Code', monospace",
-                        fontSize: "0.6rem",
-                        letterSpacing: "0.15em",
-                        textTransform: "uppercase",
-                        color: "var(--accent-warm)",
+                        width: 48,
+                        height: 48,
+                        borderRadius: "var(--radius-sm)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        overflow: "hidden",
+                        background: "var(--bg-elevated)",
                      }}
                   >
-                     Featured Project
-                  </span>
-                  <h3
-                     style={{
-                        fontFamily: "'Syne', 'Space Grotesk', sans-serif",
-                        fontSize: "1.35rem",
-                        fontWeight: 700,
-                        color: "var(--text-primary)",
-                        lineHeight: 1.2,
-                     }}
-                  >
+                     {typeof project.icon === "string" ? (
+                        <img src={project.icon} alt="" width={project.logoSize || 28} height={project.logoSize || 28} style={{ objectFit: "contain" }} />
+                     ) : null}
+                  </div>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase" }}>
                      {project.title}
                   </h3>
                </div>
-            </div>
 
-            <p
-               style={{
-                  color: "var(--text-secondary)",
-                  fontSize: "0.9rem",
-                  lineHeight: 1.75,
-               }}
-            >
-               {project.longDescription}
-            </p>
+               <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.75 }}>{project.longDescription}</p>
 
-            {/* Tech stack */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-               {project.tech.map((t) => (
-                  <span
-                     key={t}
-                     style={{
-                        fontFamily: "'Fira Code', monospace",
-                        fontSize: "0.62rem",
-                        padding: "0.25rem 0.6rem",
-                        borderRadius: "0.375rem",
-                        background: "rgba(139, 92, 246, 0.1)",
-                        border: "1px solid rgba(139, 92, 246, 0.2)",
-                        color: "var(--accent-primary)",
-                        letterSpacing: "0.04em",
-                     }}
-                  >
-                     {t}
-                  </span>
-               ))}
-            </div>
-
-            {/* Actions */}
-            <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.5rem" }}>
-               <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                     padding: "0.65rem 1.5rem",
-                     borderRadius: 999,
-                     background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                     color: "#fff",
-                     fontFamily: "'Space Grotesk', sans-serif",
-                     fontWeight: 600,
-                     fontSize: "0.8rem",
-                     textDecoration: "none",
-                     display: "inline-flex",
-                     alignItems: "center",
-                     gap: "0.4rem",
-                     boxShadow: "0 6px 20px rgba(139, 92, 246, 0.3)",
-                     transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                     (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
-                     (e.currentTarget as HTMLElement).style.boxShadow = "0 10px 28px rgba(139, 92, 246, 0.45)";
-                  }}
-                  onMouseLeave={(e) => {
-                     (e.currentTarget as HTMLElement).style.transform = "";
-                     (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 20px rgba(139, 92, 246, 0.3)";
-                  }}
-               >
-                  Live Demo <ExternalLink size={14} />
-               </a>
-               <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                     padding: "0.65rem 1.5rem",
-                     borderRadius: 999,
-                     background: "transparent",
-                     color: "var(--text-secondary)",
-                     fontFamily: "'Space Grotesk', sans-serif",
-                     fontWeight: 600,
-                     fontSize: "0.8rem",
-                     textDecoration: "none",
-                     border: "1.5px solid rgba(255, 255, 255, 0.1)",
-                     display: "inline-flex",
-                     alignItems: "center",
-                     gap: "0.4rem",
-                     transition: "border-color 0.2s ease, color 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(139, 92, 246, 0.4)";
-                     (e.currentTarget as HTMLElement).style.color = "var(--text-primary)";
-                  }}
-                  onMouseLeave={(e) => {
-                     (e.currentTarget as HTMLElement).style.borderColor = "rgba(255, 255, 255, 0.1)";
-                     (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
-                  }}
-               >
-                  <GitBranch size={14} /> Source
-               </a>
-            </div>
-         </div>
-
-         {/* Right — features list */}
-         <div
-            className="glass-subtle"
-            style={{
-               borderRadius: "1.25rem",
-               padding: "1.75rem",
-               display: "flex",
-               flexDirection: "column",
-               gap: "0.75rem",
-            }}
-         >
-            <h4
-               style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: "var(--accent-teal)",
-                  marginBottom: "0.25rem",
-               }}
-            >
-               Key Features
-            </h4>
-            {project.features.map((f, i) => (
-               <div
-                  key={i}
-                  style={{
-                     display: "flex",
-                     alignItems: "center",
-                     gap: "0.6rem",
-                     padding: "0.6rem 0.8rem",
-                     borderRadius: "0.6rem",
-                     background: "rgba(255, 255, 255, 0.025)",
-                     border: "1px solid rgba(255, 255, 255, 0.04)",
-                  }}
-               >
-                  <ChevronRight size={12} style={{ color: "var(--accent-primary)", flexShrink: 0 }} />
-                  <span
-                     style={{
-                        fontFamily: "'Space Grotesk', sans-serif",
-                        fontSize: "0.82rem",
-                        color: "var(--text-secondary)",
-                     }}
-                  >
-                     {f}
-                  </span>
+               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                  {project.tech.map((t) => (
+                     <span key={t} className="mono-label panel-subtle" style={{ padding: "0.25rem 0.6rem", borderRadius: 3, color: "var(--accent-teal)" }}>
+                        {t}
+                     </span>
+                  ))}
                </div>
-            ))}
+
+               <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.5rem" }}>
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-solid" style={{ padding: "0.6rem 1.4rem", fontSize: "0.78rem" }}>
+                     Live demo <ExternalLink size={13} />
+                  </a>
+                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ padding: "0.6rem 1.4rem", fontSize: "0.78rem" }}>
+                     <GitBranch size={13} /> Source
+                  </a>
+               </div>
+            </div>
+
+            {/* Right — features */}
+            <div style={{ padding: "2.25rem", borderLeft: "1px solid var(--hairline)", background: "rgba(237,235,230,0.015)" }}>
+               <div className="mono-label" style={{ marginBottom: "1rem" }}>
+                  // key features
+               </div>
+               <div style={{ display: "flex", flexDirection: "column" }}>
+                  {project.features.map((f, i) => (
+                     <div
+                        key={i}
+                        style={{
+                           display: "flex",
+                           alignItems: "baseline",
+                           gap: "0.75rem",
+                           padding: "0.6rem 0",
+                           borderBottom: i < project.features.length - 1 ? "1px solid var(--hairline)" : "none",
+                        }}
+                     >
+                        <span className="mono-label" style={{ color: "var(--accent-primary)" }}>
+                           {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>{f}</span>
+                     </div>
+                  ))}
+               </div>
+            </div>
          </div>
 
-         {/* Responsive override */}
          <style jsx>{`
             @media (max-width: 768px) {
-               div[style*="grid-template-columns: 1fr 1fr"] {
+               .featured-grid {
                   grid-template-columns: 1fr !important;
                }
             }
@@ -246,158 +400,82 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
    return (
       <motion.div
          ref={ref}
-         initial={{ opacity: 0, y: 40 }}
+         initial={{ opacity: 0, y: 32 }}
          animate={inView ? { opacity: 1, y: 0 } : {}}
-         transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-         className="glass gradient-border"
-         style={{
-            borderRadius: "1.5rem",
-            overflow: "hidden",
-            transition: "transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease",
-            cursor: "default",
-         }}
-         onMouseEnter={(e) => {
-            setIsHovered(true);
-            (e.currentTarget as HTMLElement).style.transform = "translateY(-6px)";
-            (e.currentTarget as HTMLElement).style.boxShadow = "0 24px 48px rgba(0, 0, 0, 0.4), 0 0 30px rgba(139, 92, 246, 0.1)";
-         }}
-         onMouseLeave={(e) => {
-            setIsHovered(false);
-            (e.currentTarget as HTMLElement).style.transform = "";
-            (e.currentTarget as HTMLElement).style.boxShadow = "";
-         }}
+         transition={{ delay: index * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+         className="panel panel-hover"
+         style={{ borderRadius: "var(--radius-md)", overflow: "hidden" }}
+         onMouseEnter={() => setIsHovered(true)}
+         onMouseLeave={() => setIsHovered(false)}
       >
-         {/* Gradient accent line */}
          <div
             style={{
-               height: 3,
-               background: project.gradient,
+               display: "flex",
+               alignItems: "center",
+               gap: "0.6rem",
+               padding: "0.6rem 1rem",
+               borderBottom: "1px solid var(--hairline)",
+               background: "var(--bg-secondary)",
             }}
-         />
+         >
+            <div style={{ display: "flex", gap: 4 }}>
+               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent-red)" }} />
+               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent-primary)" }} />
+               <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent-teal)" }} />
+            </div>
+            <span className="mono-label">/{project.slug}</span>
+         </div>
 
-         <div style={{ padding: "1.75rem", display: "flex", flexDirection: "column" }}>
-            {/* Header */}
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
+         <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", marginBottom: "0.9rem" }}>
                <div
                   style={{
-                     width: 44,
-                     height: 44,
-                     borderRadius: "0.75rem",
-                     background: "rgba(255, 255, 255, 0.04)",
-                     border: "1px solid rgba(255, 255, 255, 0.06)",
+                     width: 38,
+                     height: 38,
+                     borderRadius: "var(--radius-sm)",
+                     background: "var(--bg-elevated)",
+                     border: "1px solid var(--hairline)",
                      display: "flex",
                      alignItems: "center",
                      justifyContent: "center",
-                     flexShrink: 0,
                      overflow: "hidden",
+                     flexShrink: 0,
                   }}
                >
                   {typeof project.icon === "string" ? (
-                     <img src={project.icon} alt="" width={project.logoSize || 28} height={project.logoSize || 28} style={{ objectFit: "contain" }} />
+                     <img src={project.icon} alt="" width={project.logoSize || 22} height={project.logoSize || 22} style={{ objectFit: "contain" }} />
                   ) : null}
                </div>
-               <h3
-                  style={{
-                     fontFamily: "'Syne', 'Space Grotesk', sans-serif",
-                     fontSize: "1.05rem",
-                     fontWeight: 700,
-                     color: "var(--text-primary)",
-                     lineHeight: 1.25,
-                  }}
-               >
+               <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 700, textTransform: "uppercase" }}>
                   {project.title}
                </h3>
             </div>
 
-            {/* Description */}
-            <p
-               style={{
-                  color: "var(--text-secondary)",
-                  fontSize: "0.85rem",
-                  lineHeight: 1.7,
-                  marginBottom: "1.25rem",
-                  minHeight: "4rem",
-               }}
-            >
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem", lineHeight: 1.7, marginBottom: "1.1rem", minHeight: "4rem" }}>
                {project.description}
             </p>
 
-            {/* Tech stack */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "1.25rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "1.1rem" }}>
                {project.tech.map((t) => (
-                  <span
-                     key={t}
-                     style={{
-                        fontFamily: "'Fira Code', monospace",
-                        fontSize: "0.6rem",
-                        padding: "0.2rem 0.55rem",
-                        borderRadius: "0.3rem",
-                        background: "rgba(139, 92, 246, 0.08)",
-                        border: "1px solid rgba(139, 92, 246, 0.15)",
-                        color: "var(--accent-secondary)",
-                        letterSpacing: "0.04em",
-                     }}
-                  >
+                  <span key={t} className="mono-label panel-subtle" style={{ padding: "0.2rem 0.5rem", borderRadius: 3, color: "var(--accent-secondary)" }}>
                      {t}
                   </span>
                ))}
             </div>
 
-            {/* Actions — revealed on hover */}
             <AnimatePresence>
                {isHovered ? (
                   <motion.div
                      initial={{ opacity: 0, height: 0 }}
                      animate={{ opacity: 1, height: "auto" }}
                      exit={{ opacity: 0, height: 0 }}
-                     transition={{ duration: 0.3 }}
-                     style={{ display: "flex", gap: "0.6rem", overflow: "hidden" }}
+                     transition={{ duration: 0.25 }}
+                     style={{ display: "flex", gap: "0.5rem", overflow: "hidden" }}
                   >
-                     <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                           flex: 1,
-                           padding: "0.55rem 0.8rem",
-                           borderRadius: 999,
-                           background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                           color: "#fff",
-                           fontFamily: "'Space Grotesk', sans-serif",
-                           fontWeight: 600,
-                           fontSize: "0.75rem",
-                           textAlign: "center",
-                           textDecoration: "none",
-                           display: "flex",
-                           alignItems: "center",
-                           justifyContent: "center",
-                           gap: "0.35rem",
-                        }}
-                     >
-                        Live Demo <ExternalLink size={12} />
+                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-solid" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
+                        Demo <ExternalLink size={12} />
                      </a>
-                     <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                           flex: 1,
-                           padding: "0.55rem 0.8rem",
-                           borderRadius: 999,
-                           background: "transparent",
-                           color: "var(--text-secondary)",
-                           fontFamily: "'Space Grotesk', sans-serif",
-                           fontWeight: 600,
-                           fontSize: "0.75rem",
-                           textAlign: "center",
-                           textDecoration: "none",
-                           border: "1.5px solid rgba(255, 255, 255, 0.1)",
-                           display: "flex",
-                           alignItems: "center",
-                           justifyContent: "center",
-                           gap: "0.35rem",
-                        }}
-                     >
+                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
                         <GitBranch size={12} /> Source
                      </a>
                   </motion.div>
@@ -405,17 +483,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   <motion.div
                      initial={{ opacity: 0 }}
                      animate={{ opacity: 1 }}
-                     style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.4rem",
-                        color: "var(--text-muted)",
-                        fontSize: "0.72rem",
-                        fontFamily: "'Fira Code', monospace",
-                     }}
+                     className="mono-label"
+                     style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}
                   >
-                     <span>Hover to explore</span>
-                     <ChevronRight size={12} />
+                     hover to explore <ChevronRight size={12} />
                   </motion.div>
                )}
             </AnimatePresence>
@@ -424,59 +495,47 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
    );
 }
 
+const FEATURED_SLUG = "ai-exam-management";
+const RECENT_SLUG = "pitwall";
+
 export default function ProjectsSection() {
    const titleRef = useRef<HTMLDivElement>(null);
    const inView = useInView(titleRef, { once: true, margin: "-100px" });
 
-   const [featured, ...rest] = PROJECTS;
+   const recent = PROJECTS.find((p) => p.slug === RECENT_SLUG);
+   const featured = PROJECTS.find((p) => p.slug === FEATURED_SLUG);
+   const rest = PROJECTS.filter((p) => p.slug !== RECENT_SLUG && p.slug !== FEATURED_SLUG);
 
    return (
       <section id="projects" style={{ position: "relative" }}>
          <div className="section-separator" />
-
          <div className="section">
             <div ref={titleRef}>
-               <motion.p
-                  className="section-label"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-               >
-                  Projects
+               <motion.p className="section-label" initial={{ opacity: 0, y: 12 }} animate={inView ? { opacity: 1, y: 0 } : {}}>
+                  projects
                </motion.p>
-               <motion.h2
-                  className="section-title"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.1 }}
-               >
-                  Things I&apos;ve{" "}
-                  <span className="gradient-text">Built</span>
+               <motion.h2 className="section-title" initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.1 }}>
+                  Things I&apos;ve <span className="gradient-text">built</span>
                </motion.h2>
                <motion.p
                   initial={{ opacity: 0, y: 16 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.2 }}
-                  style={{
-                     color: "var(--text-secondary)",
-                     marginTop: "0.75rem",
-                     fontSize: "0.92rem",
-                     maxWidth: 500,
-                  }}
+                  style={{ color: "var(--text-secondary)", marginTop: "0.75rem", fontSize: "0.92rem", maxWidth: 500 }}
                >
                   Each project represents a real problem solved with thoughtful engineering.
                   <br />
-                  <span style={{ fontSize: "0.78rem", opacity: 0.5, fontStyle: "italic", display: "inline-block", marginTop: "0.4rem" }}>
-                     *Live demos may take 1-2 min to spin up from cold start.
+                  <span className="mono-label" style={{ display: "inline-block", marginTop: "0.4rem" }}>
+                     * live demos may take 1–2 min to spin up from cold start
                   </span>
                </motion.p>
             </div>
 
-            {/* Featured project — full width */}
             <div style={{ marginTop: "3rem" }}>
-               <FeaturedProjectCard project={featured} />
+               {recent && <RecentProjectBanner project={recent} />}
+               {featured && <FeaturedProjectCard project={featured} />}
             </div>
 
-            {/* Remaining projects — 2-column grid */}
             <div
                style={{
                   display: "grid",

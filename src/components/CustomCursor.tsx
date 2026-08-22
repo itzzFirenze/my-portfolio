@@ -1,72 +1,106 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// Custom animated cursor that reacts to hoverable elements
+/**
+ * Replaces the system cursor with a small crosshair + coordinate readout.
+ * Desktop / fine-pointer only — bails out silently on touch devices.
+ */
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const ringPos = useRef({ x: 0, y: 0 });
-  const rafRef = useRef<number>(0);
+   const dotRef = useRef<HTMLDivElement>(null);
+   const [enabled, setEnabled] = useState(false);
+   const [coords, setCoords] = useState({ x: 0, y: 0 });
+   const [hovering, setHovering] = useState(false);
 
-  useEffect(() => {
-    const cursor = cursorRef.current;
-    const ring = ringRef.current;
-    if (!cursor || !ring) return;
+   useEffect(() => {
+      const isFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      setEnabled(isFine);
+      if (!isFine) return;
 
-    const onMouseMove = (e: MouseEvent) => {
-      mousePos.current = { x: e.clientX, y: e.clientY };
-      cursor.style.left = `${e.clientX}px`;
-      cursor.style.top = `${e.clientY}px`;
-    };
+      document.body.classList.add("cursor-active");
 
-    const animateRing = () => {
-      ringPos.current.x += (mousePos.current.x - ringPos.current.x) * 0.12;
-      ringPos.current.y += (mousePos.current.y - ringPos.current.y) * 0.12;
-      ring.style.left = `${ringPos.current.x}px`;
-      ring.style.top = `${ringPos.current.y}px`;
-      rafRef.current = requestAnimationFrame(animateRing);
-    };
+      const onMove = (e: MouseEvent) => {
+         setCoords({ x: e.clientX, y: e.clientY });
+         if (dotRef.current) {
+            dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+         }
+         const target = e.target as HTMLElement;
+         setHovering(!!target.closest("a, button, [role='button']"));
+      };
 
-    const onMouseEnterHover = () => {
-      cursor.classList.add("cursor-hover");
-      ring.classList.add("cursor-hover");
-    };
+      window.addEventListener("mousemove", onMove);
+      return () => {
+         window.removeEventListener("mousemove", onMove);
+         document.body.classList.remove("cursor-active");
+      };
+   }, []);
 
-    const onMouseLeaveHover = () => {
-      cursor.classList.remove("cursor-hover");
-      ring.classList.remove("cursor-hover");
-    };
+   if (!enabled) return null;
 
-    const attachHoverListeners = () => {
-      document
-        .querySelectorAll("a, button, [data-cursor-hover]")
-        .forEach((el) => {
-          el.addEventListener("mouseenter", onMouseEnterHover);
-          el.addEventListener("mouseleave", onMouseLeaveHover);
-        });
-    };
-
-    window.addEventListener("mousemove", onMouseMove);
-    rafRef.current = requestAnimationFrame(animateRing);
-    attachHoverListeners();
-
-    // Re-attach on DOM mutations (e.g. after hydration)
-    const observer = new MutationObserver(attachHoverListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(rafRef.current);
-      observer.disconnect();
-    };
-  }, []);
-
-  return (
-    <>
-      <div id="cursor" ref={cursorRef} />
-      <div id="cursor-ring" ref={ringRef} />
-    </>
-  );
+   return (
+      <div
+         ref={dotRef}
+         style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            zIndex: 10000,
+            pointerEvents: "none",
+            willChange: "transform",
+         }}
+      >
+         <div style={{ position: "relative", width: 0, height: 0 }}>
+            {/* crosshair */}
+            <div
+               style={{
+                  position: "absolute",
+                  left: hovering ? -14 : -9,
+                  top: -1,
+                  width: hovering ? 28 : 18,
+                  height: 1,
+                  background: "var(--accent-primary)",
+                  transition: "all 0.15s ease",
+               }}
+            />
+            <div
+               style={{
+                  position: "absolute",
+                  top: hovering ? -14 : -9,
+                  left: -1,
+                  height: hovering ? 28 : 18,
+                  width: 1,
+                  background: "var(--accent-primary)",
+                  transition: "all 0.15s ease",
+               }}
+            />
+            <div
+               style={{
+                  position: "absolute",
+                  left: -1.5,
+                  top: -1.5,
+                  width: 3,
+                  height: 3,
+                  borderRadius: "50%",
+                  background: "var(--accent-primary)",
+               }}
+            />
+            {/* coordinate readout */}
+            <div
+               style={{
+                  position: "absolute",
+                  left: 16,
+                  top: 12,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.6rem",
+                  color: "var(--text-muted)",
+                  whiteSpace: "nowrap",
+                  opacity: hovering ? 0 : 0.7,
+                  transition: "opacity 0.15s ease",
+               }}
+            >
+               {String(coords.x).padStart(4, "0")}, {String(coords.y).padStart(4, "0")}
+            </div>
+         </div>
+      </div>
+   );
 }

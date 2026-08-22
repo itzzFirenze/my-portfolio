@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
 const NAV_LINKS = [
-   { label: "About", href: "#about" },
-   { label: "Projects", href: "#projects" },
-   { label: "Experience", href: "#experience" },
-   { label: "Skills", href: "#skills" },
-   { label: "Contact", href: "#contact" },
+   { label: "about", file: "about.tsx", href: "#about" },
+   { label: "projects", file: "projects.tsx", href: "#projects" },
+   { label: "experience", file: "experience.log", href: "#experience" },
+   { label: "skills", file: "skills.json", href: "#skills" },
+   { label: "contact", file: "contact.tsx", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -17,6 +17,7 @@ export default function Navbar() {
    const [menuOpen, setMenuOpen] = useState(false);
    const [activeSection, setActiveSection] = useState("");
    const [isMobile, setIsMobile] = useState(false);
+   const [clock, setClock] = useState("");
 
    useEffect(() => {
       const onScroll = () => setScrolled(window.scrollY > 40);
@@ -25,7 +26,6 @@ export default function Navbar() {
       return () => window.removeEventListener("scroll", onScroll);
    }, []);
 
-   // Handle responsive state properly (no SSR issues)
    useEffect(() => {
       const checkMobile = () => setIsMobile(window.innerWidth < 1024);
       checkMobile();
@@ -33,119 +33,103 @@ export default function Navbar() {
       return () => window.removeEventListener("resize", checkMobile);
    }, []);
 
-   // Highlight active nav item based on scroll
+   // live UTC-ish clock — reinforces the "workspace, not a landing page" idea
+   useEffect(() => {
+      const tick = () => {
+         const d = new Date();
+         setClock(d.toTimeString().slice(0, 8));
+      };
+      tick();
+      const id = setInterval(tick, 1000);
+      return () => clearInterval(id);
+   }, []);
+
    useEffect(() => {
       const ids = NAV_LINKS.map((l) => l.href.replace("#", ""));
-
-      const getActiveSection = () => {
+      const getActive = () => {
          const scrollY = window.scrollY + 120;
          let current = ids[0];
          for (const id of ids) {
             const el = document.getElementById(id);
-            if (!el) continue;
-            if (el.offsetTop <= scrollY) {
-               current = id;
-            }
+            if (el && el.offsetTop <= scrollY) current = id;
          }
          setActiveSection(current);
       };
-
-      window.addEventListener("scroll", getActiveSection, { passive: true });
-      getActiveSection();
-      return () => window.removeEventListener("scroll", getActiveSection);
+      window.addEventListener("scroll", getActive, { passive: true });
+      getActive();
+      return () => window.removeEventListener("scroll", getActive);
    }, []);
 
-   // Lock body scroll when mobile menu is open
    useEffect(() => {
-      if (menuOpen) {
-         document.body.style.overflow = "hidden";
-      } else {
-         document.body.style.overflow = "";
-      }
+      document.body.style.overflow = menuOpen ? "hidden" : "";
       return () => {
          document.body.style.overflow = "";
       };
    }, [menuOpen]);
 
    const scrollToSection = useCallback((href: string) => {
-      const id = href.replace("#", "");
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
    }, []);
 
    return (
       <>
          <motion.nav
-            initial={{ y: -80, opacity: 0 }}
+            initial={{ y: -60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             style={{
                position: "fixed",
-               top: scrolled ? "0.75rem" : "1.25rem",
-               left: "50%",
-               transform: "translateX(-50%)",
+               top: 0,
+               left: 0,
+               right: 0,
                zIndex: 1000,
-               width: "min(92%, 900px)",
-               padding: scrolled ? "0.5rem 1.5rem" : "0.6rem 1.75rem",
-               borderRadius: "999px",
-               background: scrolled
-                  ? "rgba(12, 12, 26, 0.75)"
-                  : "rgba(12, 12, 26, 0.4)",
-               backdropFilter: "blur(24px)",
-               WebkitBackdropFilter: "blur(24px)",
-               border: scrolled
-                  ? "1px solid rgba(139, 92, 246, 0.15)"
-                  : "1px solid rgba(255, 255, 255, 0.05)",
-               transition: "all 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-               boxShadow: scrolled
-                  ? "0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04)"
-                  : "0 4px 16px rgba(0, 0, 0, 0.2)",
+               background: scrolled ? "rgba(13, 15, 18, 0.92)" : "rgba(13, 15, 18, 0.55)",
+               backdropFilter: "blur(10px)",
+               WebkitBackdropFilter: "blur(10px)",
+               borderBottom: `1px solid ${scrolled ? "var(--hairline-strong)" : "var(--hairline)"}`,
+               transition: "all 0.3s ease",
             }}
          >
             <div
                style={{
+                  maxWidth: 1180,
+                  margin: "0 auto",
+                  padding: "0 1.5rem",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
+                  height: 52,
                }}
             >
-               {/* Logo */}
+               {/* Logo — reads like a window title */}
                <Link
                   href="#hero"
-                  style={{ textDecoration: "none" }}
+                  style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.6rem" }}
                   onClick={(e) => {
                      e.preventDefault();
                      document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
                   }}
                >
-                  <motion.span
-                     className="gradient-text"
-                     style={{
-                        fontFamily: "'Syne', 'Space Grotesk', sans-serif",
-                        fontSize: scrolled ? "1.2rem" : "1.3rem",
-                        fontWeight: 800,
-                        letterSpacing: "-0.04em",
-                        transition: "font-size 0.3s ease",
-                     }}
+                  <div style={{ display: "flex", gap: 5 }}>
+                     <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent-red)" }} />
+                     <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent-primary)" }} />
+                     <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent-teal)" }} />
+                  </div>
+                  <span
+                     className="mono-label"
+                     style={{ color: "var(--text-secondary)", fontSize: "0.75rem" }}
                   >
-                     {scrolled ? "JA" : "Joel."}
-                  </motion.span>
+                     joel@portfolio ~
+                  </span>
                </Link>
 
-               {/* Desktop nav */}
+               {/* Desktop nav — file tabs */}
                {!isMobile && (
-                  <ul
-                     style={{
-                        display: "flex",
-                        gap: "0.25rem",
-                        listStyle: "none",
-                        alignItems: "center",
-                        position: "relative",
-                     }}
-                  >
+                  <ul style={{ display: "flex", listStyle: "none", alignItems: "stretch", gap: 0, height: "100%" }}>
                      {NAV_LINKS.map((link) => {
                         const isActive = activeSection === link.href.replace("#", "");
                         return (
-                           <li key={link.href}>
+                           <li key={link.href} style={{ display: "flex", alignItems: "center" }}>
                               <a
                                  href={link.href}
                                  onClick={(e) => {
@@ -153,39 +137,29 @@ export default function Navbar() {
                                     scrollToSection(link.href);
                                  }}
                                  style={{
-                                    fontFamily: "'Space Grotesk', sans-serif",
-                                    fontSize: "0.8rem",
-                                    fontWeight: isActive ? 600 : 500,
-                                    letterSpacing: "0.02em",
-                                    color: isActive ? "#fff" : "var(--text-secondary)",
+                                    fontFamily: "var(--font-mono)",
+                                    fontSize: "0.78rem",
+                                    color: isActive ? "var(--accent-primary)" : "var(--text-secondary)",
                                     textDecoration: "none",
-                                    position: "relative",
-                                    padding: "0.4rem 0.85rem",
-                                    borderRadius: "999px",
-                                    transition: "color 0.3s ease",
-                                    display: "block",
+                                    padding: "0 1rem",
+                                    height: 52,
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "0.4rem",
+                                    borderBottom: `2px solid ${isActive ? "var(--accent-primary)" : "transparent"}`,
+                                    transition: "color 0.2s ease, border-color 0.2s ease",
+                                 }}
+                                 onMouseEnter={(e) => {
+                                    if (!isActive) (e.currentTarget as HTMLElement).style.color = "var(--text-primary)";
+                                 }}
+                                 onMouseLeave={(e) => {
+                                    if (!isActive) (e.currentTarget as HTMLElement).style.color = "var(--text-secondary)";
                                  }}
                               >
+                                 {link.file}
                                  {isActive && (
-                                    <motion.span
-                                       layoutId="nav-pill"
-                                       style={{
-                                          position: "absolute",
-                                          inset: 0,
-                                          borderRadius: "999px",
-                                          background: "rgba(139, 92, 246, 0.18)",
-                                          border: "1px solid rgba(139, 92, 246, 0.25)",
-                                       }}
-                                       transition={{
-                                          type: "spring",
-                                          stiffness: 400,
-                                          damping: 30,
-                                       }}
-                                    />
+                                    <span style={{ width: 5, height: 5, borderRadius: "50%", background: "var(--accent-primary)" }} />
                                  )}
-                                 <span style={{ position: "relative", zIndex: 1 }}>
-                                    {link.label}
-                                 </span>
                               </a>
                            </li>
                         );
@@ -193,76 +167,53 @@ export default function Navbar() {
                   </ul>
                )}
 
-               {/* Hire Me button - desktop */}
+               {/* Right side — clock + CTA (desktop) */}
                {!isMobile && (
-                  <a
-                     href="#contact"
-                     onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection("#contact");
-                     }}
-                     style={{
-                        fontFamily: "'Space Grotesk', sans-serif",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                        letterSpacing: "0.06em",
-                        textTransform: "uppercase",
-                        padding: "0.45rem 1.1rem",
-                        borderRadius: 999,
-                        background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                        color: "#fff",
-                        textDecoration: "none",
-                        boxShadow: "0 4px 20px rgba(139, 92, 246, 0.3)",
-                        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                     }}
-                     onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 28px rgba(139, 92, 246, 0.45)";
-                     }}
-                     onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.transform = "";
-                        (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 20px rgba(139, 92, 246, 0.3)";
-                     }}
-                  >
-                     Hire Me
-                  </a>
+                  <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
+                     <span className="mono-label" style={{ fontVariantNumeric: "tabular-nums" }}>
+                        {clock || "00:00:00"}
+                     </span>
+                     <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection("#contact"); }} className="btn-solid" style={{ padding: "0.5rem 1.1rem", fontSize: "0.75rem" }}>
+                        Hire me
+                     </a>
+                  </div>
                )}
 
                {/* Hamburger — mobile */}
                {isMobile && (
                   <button
                      onClick={() => setMenuOpen((o) => !o)}
+                     aria-label="Toggle menu"
                      style={{
                         background: "none",
-                        border: "none",
+                        border: "1px solid var(--hairline-strong)",
+                        borderRadius: 4,
                         cursor: "pointer",
-                        flexDirection: "column",
-                        gap: 5,
-                        padding: 6,
+                        width: 34,
+                        height: 34,
                         display: "flex",
-                        position: "relative",
-                        zIndex: 1001,
+                        flexDirection: "column",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 4,
                      }}
-                     aria-label="Toggle menu"
                   >
                      {[0, 1, 2].map((i) => (
                         <span
                            key={i}
                            style={{
                               display: "block",
-                              width: 20,
+                              width: 14,
                               height: 1.5,
                               background: menuOpen ? "var(--accent-primary)" : "var(--text-primary)",
-                              borderRadius: 999,
-                              transition: "transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease, background 0.3s ease",
-                              transform:
-                                 menuOpen
-                                    ? i === 0
-                                       ? "translateY(6.5px) rotate(45deg)"
-                                       : i === 1
-                                          ? "scaleX(0)"
-                                          : "translateY(-6.5px) rotate(-45deg)"
-                                    : "none",
+                              transition: "transform 0.3s ease, opacity 0.3s ease",
+                              transform: menuOpen
+                                 ? i === 0
+                                    ? "translateY(5.5px) rotate(45deg)"
+                                    : i === 1
+                                       ? "scaleX(0)"
+                                       : "translateY(-5.5px) rotate(-45deg)"
+                                 : "none",
                               opacity: menuOpen && i === 1 ? 0 : 1,
                            }}
                         />
@@ -272,46 +223,32 @@ export default function Navbar() {
             </div>
          </motion.nav>
 
-         {/* Mobile menu — full-screen frosted overlay */}
+         {/* Mobile menu */}
          <AnimatePresence>
             {menuOpen && (
                <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.25 }}
                   style={{
                      position: "fixed",
                      inset: 0,
                      zIndex: 999,
-                     background: "rgba(6, 6, 14, 0.92)",
-                     backdropFilter: "blur(32px)",
-                     WebkitBackdropFilter: "blur(32px)",
+                     background: "rgba(13, 15, 18, 0.98)",
                      display: "flex",
                      alignItems: "center",
                      justifyContent: "center",
                   }}
                >
-                  <ul
-                     style={{
-                        listStyle: "none",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "1.5rem",
-                        alignItems: "center",
-                     }}
-                  >
+                  <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start" }}>
                      {NAV_LINKS.map((link, idx) => (
                         <motion.li
                            key={link.href}
-                           initial={{ opacity: 0, y: 30 }}
-                           animate={{ opacity: 1, y: 0 }}
-                           exit={{ opacity: 0, y: -20 }}
-                           transition={{
-                              delay: idx * 0.07,
-                              duration: 0.4,
-                              ease: [0.22, 1, 0.36, 1],
-                           }}
+                           initial={{ opacity: 0, x: -20 }}
+                           animate={{ opacity: 1, x: 0 }}
+                           exit={{ opacity: 0, x: -20 }}
+                           transition={{ delay: idx * 0.06, duration: 0.35 }}
                         >
                            <a
                               href={link.href}
@@ -321,26 +258,25 @@ export default function Navbar() {
                                  setMenuOpen(false);
                               }}
                               style={{
-                                 fontFamily: "'Syne', 'Space Grotesk', sans-serif",
-                                 fontSize: "1.8rem",
-                                 fontWeight: 700,
-                                 letterSpacing: "-0.02em",
-                                 color:
-                                    activeSection === link.href.replace("#", "")
-                                       ? "var(--accent-primary)"
-                                       : "var(--text-primary)",
+                                 fontFamily: "var(--font-mono)",
+                                 fontSize: "1.6rem",
+                                 color: activeSection === link.href.replace("#", "") ? "var(--accent-primary)" : "var(--text-primary)",
                                  textDecoration: "none",
-                                 transition: "color 0.3s ease",
+                                 display: "flex",
+                                 alignItems: "baseline",
+                                 gap: "0.75rem",
                               }}
                            >
-                              {link.label}
+                              <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>0{idx + 1}</span>
+                              {link.file}
                            </a>
                         </motion.li>
                      ))}
                      <motion.li
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: NAV_LINKS.length * 0.07 + 0.1, duration: 0.4 }}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: NAV_LINKS.length * 0.06 + 0.1 }}
+                        style={{ marginTop: "1.5rem" }}
                      >
                         <a
                            href="#contact"
@@ -349,22 +285,9 @@ export default function Navbar() {
                               scrollToSection("#contact");
                               setMenuOpen(false);
                            }}
-                           style={{
-                              fontFamily: "'Space Grotesk', sans-serif",
-                              fontSize: "0.85rem",
-                              fontWeight: 600,
-                              letterSpacing: "0.1em",
-                              textTransform: "uppercase",
-                              padding: "0.7rem 2rem",
-                              borderRadius: 999,
-                              background: "linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))",
-                              color: "#fff",
-                              textDecoration: "none",
-                              display: "inline-block",
-                              marginTop: "0.5rem",
-                           }}
+                           className="btn-solid"
                         >
-                           Hire Me
+                           Hire me
                         </a>
                      </motion.li>
                   </ul>

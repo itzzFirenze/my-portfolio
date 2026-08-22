@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+
+const BOOT_LINES = [
+   "mounting filesystem",
+   "resolving dependencies",
+   "compiling components",
+   "warming up gpu",
+   "ready",
+];
 
 export default function LoadingScreen({ onComplete }: { onComplete: () => void }) {
    const [visible, setVisible] = useState(true);
    const [progress, setProgress] = useState(0);
+   const [lineIndex, setLineIndex] = useState(0);
+   const completedRef = useRef(false);
 
    useEffect(() => {
       document.body.style.overflow = "hidden";
-
       const interval = setInterval(() => {
          setProgress((p) => {
             if (p >= 100) {
@@ -19,18 +28,23 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             return p + Math.random() * 8 + 2;
          });
       }, 60);
-
       return () => clearInterval(interval);
    }, []);
 
    useEffect(() => {
-      if (progress >= 100) {
+      const step = Math.min(BOOT_LINES.length - 1, Math.floor((progress / 100) * BOOT_LINES.length));
+      setLineIndex(step);
+   }, [progress]);
+
+   useEffect(() => {
+      if (progress >= 100 && !completedRef.current) {
+         completedRef.current = true;
          setTimeout(() => {
             setVisible(false);
             document.body.style.overflow = "";
             window.scrollTo(0, 0);
             onComplete();
-         }, 500);
+         }, 450);
       }
    }, [progress, onComplete]);
 
@@ -40,93 +54,50 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             <motion.div
                id="loading-screen"
                initial={{ opacity: 1 }}
-               exit={{ opacity: 0, scale: 1.05 }}
-               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+               exit={{ opacity: 0 }}
+               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+               style={{
+                  position: "fixed",
+                  inset: 0,
+                  zIndex: 9998,
+                  background: "var(--bg-primary)",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "1.5rem",
+               }}
+               className="grid-bg"
             >
-               {/* Frosted glass backdrop circle */}
-               <div
-                  style={{
-                     position: "relative",
-                     width: 100,
-                     height: 100,
-                     display: "flex",
-                     alignItems: "center",
-                     justifyContent: "center",
-                  }}
-               >
-                  {/* Outer spinning ring */}
-                  <svg
-                     width="100"
-                     height="100"
-                     style={{
-                        position: "absolute",
-                        animation: "spin-slow 3s linear infinite",
-                     }}
-                  >
-                     <circle
-                        cx="50"
-                        cy="50"
-                        r="44"
-                        fill="none"
-                        stroke="url(#loadGrad)"
-                        strokeWidth="1.5"
-                        strokeDasharray="4 8"
-                     />
-                     <defs>
-                        <linearGradient id="loadGrad" x1="0" y1="0" x2="1" y2="1">
-                           <stop offset="0%" stopColor="#8b5cf6" />
-                           <stop offset="100%" stopColor="#2dd4bf" />
-                        </linearGradient>
-                     </defs>
-                  </svg>
-
-                  {/* Monogram */}
-                  <span
-                     className="gradient-text"
-                     style={{
-                        fontFamily: "'Syne', 'Space Grotesk', sans-serif",
-                        fontSize: "2rem",
-                        fontWeight: 800,
-                        letterSpacing: "-0.04em",
-                     }}
-                  >
-                     JA
+               <div className="bracketed" style={{ padding: "1.75rem 2.5rem" }}>
+                  <span style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", fontWeight: 800, letterSpacing: "-0.02em" }}>
+                     JA<span className="accent-text">.</span>
                   </span>
                </div>
 
-               {/* Progress bar — gradient line sweep */}
-               <div
-                  style={{
-                     width: 200,
-                     height: 2,
-                     background: "rgba(255, 255, 255, 0.06)",
-                     borderRadius: 999,
-                     overflow: "hidden",
-                     position: "relative",
-                  }}
-               >
+               <div style={{ width: 220, height: 2, background: "var(--hairline)", overflow: "hidden" }}>
                   <motion.div
-                     style={{
-                        height: "100%",
-                        borderRadius: 999,
-                        background: "linear-gradient(90deg, var(--accent-primary), var(--accent-teal))",
-                        boxShadow: "0 0 12px rgba(139, 92, 246, 0.4)",
-                     }}
+                     style={{ height: "100%", background: "var(--accent-primary)", boxShadow: "0 0 8px rgba(255,176,32,0.6)" }}
                      animate={{ width: `${Math.min(progress, 100)}%` }}
                      transition={{ duration: 0.15, ease: "linear" }}
                   />
                </div>
 
-               <p
-                  style={{
-                     fontFamily: "'Fira Code', monospace",
-                     fontSize: "0.68rem",
-                     letterSpacing: "0.15em",
-                     color: "var(--text-muted)",
-                  }}
-               >
-                  Loading...
-               </p>
+               <div style={{ height: "1.2rem", display: "flex", alignItems: "center" }}>
+                  <AnimatePresence mode="wait">
+                     <motion.span
+                        key={BOOT_LINES[lineIndex]}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.2 }}
+                        className="mono-label"
+                     >
+                        $ {BOOT_LINES[lineIndex]}
+                        <span style={{ color: "var(--text-muted)" }}> · {Math.min(100, Math.round(progress))}%</span>
+                     </motion.span>
+                  </AnimatePresence>
+               </div>
             </motion.div>
          )}
       </AnimatePresence>
