@@ -6,7 +6,7 @@ import ScrollTrace from "@/components/ScrollTrace";
 export const metadata: Metadata = {
    title: "Joel Antony | Full Stack Developer",
    description:
-      "Personal portfolio of Joel Antony – Full Stack Developer, MCA Student. Building modern web applications with MERN stack, AI & Blockchain.",
+      "Personal portfolio of Joel Antony – Full Stack Developer, MCA Graduate. Building modern web applications with MERN stack, AI & Blockchain.",
    keywords: ["Joel Antony", "Full Stack Developer", "MERN", "Next.js", "Portfolio", "MCA"],
    openGraph: {
       title: "Joel Antony | Full Stack Developer",

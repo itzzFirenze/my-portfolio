@@ -11,7 +11,7 @@ const STATS = [
 ];
 
 const CURRENTLY = [
-   { icon: GraduationCap, text: "Pursuing MCA", color: "var(--accent-primary)" },
+   { icon: GraduationCap, text: "Graduated MCA", color: "var(--accent-primary)" },
    { icon: Briefcase, text: "Open to work", color: "var(--accent-teal)" },
    { icon: MapPin, text: "India", color: "var(--accent-secondary)" },
 ];
@@ -66,8 +66,7 @@ export default function AboutSection() {
                   </div>
                   <div style={{ padding: "2rem", display: "flex", flexDirection: "column", gap: "1.1rem" }}>
                      <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.92rem" }}>
-                        I&apos;m a <strong style={{ color: "var(--text-primary)" }}>Computer Applications graduate</strong> currently
-                        pursuing my MCA, passionate about crafting robust full-stack applications that solve real-world problems.
+                        I&apos;m a <strong style={{ color: "var(--text-primary)" }}>Computer Applications graduate</strong>, passionate about building robust full-stack applications that solve real-world problems.
                      </p>
                      <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.92rem" }}>
                         From <strong style={{ color: "var(--accent-teal)" }}>blockchain-powered DApps</strong> to{" "}

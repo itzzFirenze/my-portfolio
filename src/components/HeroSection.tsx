@@ -6,11 +6,6 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 
 const ROLES = ["Full Stack Developer", "MERN Specialist", "Web3 Explorer", "AI Enthusiast"];
 
-/**
- * Types a role out character by character like a shell command,
- * pauses, then deletes and moves to the next — replaces the soft
- * fade-in-fade-out rotator.
- */
 function TerminalRoleTyper() {
    const [roleIndex, setRoleIndex] = useState(0);
    const [text, setText] = useState("");

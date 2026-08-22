@@ -6,7 +6,7 @@ import { GraduationCap, Briefcase } from "lucide-react";
 
 const TIMELINE = [
    {
-      period: "2024 – Present",
+      period: "2024 – 2026",
       role: "Master of Computer Applications",
       company: "Rajiv Gandhi Institute of Technology, Kottayam",
       type: "Education",
