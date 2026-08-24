@@ -395,7 +395,6 @@ function FeaturedProjectCard({ project }: { project: Project }) {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
    const ref = useRef<HTMLDivElement>(null);
    const inView = useInView(ref, { once: true, margin: "-80px" });
-   const [isHovered, setIsHovered] = useState(false);
 
    return (
       <motion.div
@@ -404,9 +403,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
          animate={inView ? { opacity: 1, y: 0 } : {}}
          transition={{ delay: index * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
          className="panel panel-hover"
-         style={{ borderRadius: "var(--radius-md)", overflow: "hidden" }}
-         onMouseEnter={() => setIsHovered(true)}
-         onMouseLeave={() => setIsHovered(false)}
+         style={{
+            borderRadius: "var(--radius-md)",
+            overflow: "hidden",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+         }}
       >
          <div
             style={{
@@ -426,7 +429,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <span className="mono-label">/{project.slug}</span>
          </div>
 
-         <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column" }}>
+         <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", marginBottom: "0.9rem" }}>
                <div
                   style={{
@@ -451,7 +454,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                </h3>
             </div>
 
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem", lineHeight: 1.7, marginBottom: "1.1rem", minHeight: "4rem" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem", lineHeight: 1.7, marginBottom: "1.1rem" }}>
                {project.description}
             </p>
 
@@ -463,33 +466,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                ))}
             </div>
 
-            <AnimatePresence>
-               {isHovered ? (
-                  <motion.div
-                     initial={{ opacity: 0, height: 0 }}
-                     animate={{ opacity: 1, height: "auto" }}
-                     exit={{ opacity: 0, height: 0 }}
-                     transition={{ duration: 0.25 }}
-                     style={{ display: "flex", gap: "0.5rem", overflow: "hidden" }}
-                  >
-                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-solid" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
-                        Demo <ExternalLink size={12} />
-                     </a>
-                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
-                        <GitBranch size={12} /> Source
-                     </a>
-                  </motion.div>
-               ) : (
-                  <motion.div
-                     initial={{ opacity: 0 }}
-                     animate={{ opacity: 1 }}
-                     className="mono-label"
-                     style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}
-                  >
-                     hover to explore <ChevronRight size={12} />
-                  </motion.div>
-               )}
-            </AnimatePresence>
+            <div style={{ display: "flex", gap: "0.5rem", marginTop: "auto" }}>
+               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-solid" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
+                  Demo <ExternalLink size={12} />
+               </a>
+               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost" style={{ flex: 1, justifyContent: "center", padding: "0.5rem", fontSize: "0.72rem" }}>
+                  <GitBranch size={12} /> Source
+               </a>
+            </div>
          </div>
       </motion.div>
    );

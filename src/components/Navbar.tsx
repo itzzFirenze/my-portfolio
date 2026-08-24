@@ -189,8 +189,8 @@ export default function Navbar() {
                         border: "1px solid var(--hairline-strong)",
                         borderRadius: 4,
                         cursor: "pointer",
-                        width: 34,
-                        height: 34,
+                        width: 40,
+                        height: 40,
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
@@ -241,7 +241,7 @@ export default function Navbar() {
                      justifyContent: "center",
                   }}
                >
-                  <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start" }}>
+                  <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.5rem", alignItems: "flex-start", padding: "0 1.5rem", maxWidth: "100%" }}>
                      {NAV_LINKS.map((link, idx) => (
                         <motion.li
                            key={link.href}

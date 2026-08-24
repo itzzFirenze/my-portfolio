@@ -142,15 +142,40 @@ export default function AboutSection() {
          </div>
 
          <style jsx>{`
-            @media (max-width: 768px) {
-               .about-grid {
-                  grid-template-columns: 1fr !important;
-               }
-               .about-grid > div {
-                  grid-column: span 1 !important;
-               }
-            }
-         `}</style>
+   /* Prevent long text in stat cards from stretching grid tracks unevenly */
+   .about-grid > :global(*) {
+      min-width: 0;
+   }
+
+   @media (max-width: 768px) {
+      .about-grid {
+         gap: 0.5rem !important;
+      }
+
+      /* Keep Bio panel & Currently strip full-width */
+      .about-grid > :global(:not(.panel-hover)) {
+         grid-column: span 12 !important;
+      }
+
+      /* Keep the 3 stat blocks in 1 row (4 columns each in the 12-col grid) */
+      .about-grid > :global(.panel-hover) {
+         grid-column: span 4 !important;
+         padding: 0.85rem 0.35rem !important;
+      }
+
+      /* Scale stat numbers down slightly for mobile */
+      .about-grid > :global(.panel-hover) > div:first-child {
+         font-size: 1.35rem !important;
+      }
+
+      /* Scale stat labels for small mobile viewports */
+      .about-grid > :global(.panel-hover) .mono-label {
+         font-size: 0.62rem !important;
+         letter-spacing: 0 !important;
+         word-break: break-word;
+      }
+   }
+`}</style>
       </section>
    );
 }
