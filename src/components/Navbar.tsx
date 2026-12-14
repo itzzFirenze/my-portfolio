@@ -61,7 +61,8 @@ export default function Navbar() {
    }, []);
 
    useEffect(() => {
-      document.body.style.overflow = menuOpen ? "hidden" : "";
+      if (!menuOpen) return;
+      document.body.style.overflow = "hidden";
       return () => {
          document.body.style.overflow = "";
       };

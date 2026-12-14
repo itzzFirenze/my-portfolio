@@ -4,11 +4,10 @@ import { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 
 // Dynamically imported to avoid SSR issues with canvas/DOM APIs
-const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
 const ParticleCanvas = dynamic(() => import("@/components/ParticleCanvas"), { ssr: false });
 const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
-const LoadingScreen = dynamic(() => import("@/components/LoadingScreen"), { ssr: false });
 
+import LoadingScreen from "@/components/LoadingScreen";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -30,15 +29,17 @@ export default function Home() {
       <ParticleCanvas />
 
       {/* App */}
-      <Navbar />
-      <main style={{ position: "relative", zIndex: 2 }}>
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ContactSection />
-      </main>
+      <div style={{ visibility: loaded ? "visible" : "hidden" }}>
+        <Navbar />
+        <main style={{ position: "relative", zIndex: 2 }}>
+          <HeroSection />
+          <AboutSection />
+          <ProjectsSection />
+          <ExperienceSection />
+          <SkillsSection />
+          <ContactSection />
+        </main>
+      </div>
     </>
   );
 }

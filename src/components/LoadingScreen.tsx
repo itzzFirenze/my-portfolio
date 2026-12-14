@@ -14,39 +14,40 @@ const BOOT_LINES = [
 export default function LoadingScreen({ onComplete }: { onComplete: () => void }) {
    const [visible, setVisible] = useState(true);
    const [progress, setProgress] = useState(0);
-   const [lineIndex, setLineIndex] = useState(0);
-   const completedRef = useRef(false);
+   const onCompleteRef = useRef(onComplete);
+   const lineIndex = Math.min(BOOT_LINES.length - 1, Math.floor((progress / 100) * BOOT_LINES.length));
+   const isDone = progress >= 100;
+
+   useEffect(() => {
+      onCompleteRef.current = onComplete;
+   }, [onComplete]);
 
    useEffect(() => {
       document.body.style.overflow = "hidden";
+      let current = 0;
       const interval = setInterval(() => {
-         setProgress((p) => {
-            if (p >= 100) {
-               clearInterval(interval);
-               return 100;
-            }
-            return p + Math.random() * 8 + 2;
-         });
+         current = Math.min(100, current + Math.random() * 8 + 2);
+         setProgress(current);
+         if (current >= 100) {
+            clearInterval(interval);
+         }
       }, 60);
-      return () => clearInterval(interval);
+      return () => {
+         clearInterval(interval);
+         document.body.style.overflow = "";
+      };
    }, []);
 
    useEffect(() => {
-      const step = Math.min(BOOT_LINES.length - 1, Math.floor((progress / 100) * BOOT_LINES.length));
-      setLineIndex(step);
-   }, [progress]);
-
-   useEffect(() => {
-      if (progress >= 100 && !completedRef.current) {
-         completedRef.current = true;
-         setTimeout(() => {
-            setVisible(false);
-            document.body.style.overflow = "";
-            window.scrollTo(0, 0);
-            onComplete();
-         }, 450);
-      }
-   }, [progress, onComplete]);
+      if (!isDone) return;
+      const timeout = setTimeout(() => {
+         setVisible(false);
+         document.body.style.overflow = "";
+         window.scrollTo(0, 0);
+         onCompleteRef.current();
+      }, 450);
+      return () => clearTimeout(timeout);
+   }, [isDone]);
 
    return (
       <AnimatePresence>
@@ -60,7 +61,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
                   position: "fixed",
                   inset: 0,
                   zIndex: 9998,
-                  background: "var(--bg-primary)",
+                  background: "var(--bg-primary, #0d0f12)",
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
@@ -77,6 +78,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
 
                <div style={{ width: 220, height: 2, background: "var(--hairline)", overflow: "hidden" }}>
                   <motion.div
+                     initial={{ width: "0%" }}
                      style={{ height: "100%", background: "var(--accent-primary)", boxShadow: "0 0 8px rgba(255,176,32,0.6)" }}
                      animate={{ width: `${Math.min(progress, 100)}%` }}
                      transition={{ duration: 0.15, ease: "linear" }}
