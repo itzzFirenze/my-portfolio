@@ -26,7 +26,7 @@ const TIMELINE = [
       accentColor: "var(--accent-teal)",
    },
    {
-      period: "2022 – 2024",
+      period: "2020 – 2023",
       role: "Bachelor of Computer Applications",
       company: "Mar Augusthinos College, Ramapuram",
       type: "Education",

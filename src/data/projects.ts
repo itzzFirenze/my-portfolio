@@ -20,8 +20,8 @@ export const PROJECTS: Project[] = [
       slug: "ai-exam-management",
       title: "AI Exam Management System",
       description:
-         "Intelligent exam platform with AI-powered grading, OCR answer-sheet scanning, automated report generation, and cheat detection.",
-      tech: ["MongoDB", "Express.js", "React", "Node.js", "OpenAI API"],
+         "Exam platform that turns uploaded study-material PDFs into multiple-choice exams using OCR and AI, with automatic scoring of student answers.",
+      tech: ["MongoDB", "Express.js", "React", "Node.js", "Gemini API", "Tesseract.js"],
       iconName: "Bot",
       icon: "/logo/aiexam-logo.svg",
       logoSize: 45,
@@ -29,12 +29,12 @@ export const PROJECTS: Project[] = [
       liveUrl: "https://ai-exam-frontend-n8f4.onrender.com",
       githubUrl: "https://github.com/itzzFirenze/ai-exam.git",
       longDescription:
-         "An end-to-end AI-powered exam management platform that automates grading via OCR text extraction and language model evaluation. Generates analytical reports for educators and flags potential academic integrity issues.",
+         "An AI-powered exam platform that extracts text from uploaded study-material PDFs using OCR (Tesseract.js) and generates multiple-choice question sets with the Gemini API. Questions are stored with their answer keys, so student submissions are scored automatically.",
       features: [
-         "OCR-based answer sheet scanning",
-         "AI-powered automated grading",
-         "Plagiarism & cheat detection",
-         "Detailed performance analytics dashboard",
+         "OCR text extraction from study-material PDFs",
+         "AI-generated multiple-choice questions with answer keys",
+         "Automatic scoring of student submissions",
+         "Exam management and user authentication",
       ],
    },
    {
@@ -48,6 +48,7 @@ export const PROJECTS: Project[] = [
          "Tailwind CSS",
          "Framer Motion",
          "Java Spring Boot",
+         "Supabase (PostgreSQL)",
          "OpenF1 API",
          "Jolpica API"
       ],
@@ -93,7 +94,7 @@ export const PROJECTS: Project[] = [
       slug: "ecommerce-platform",
       title: "E-Commerce Platform",
       description:
-         "Feature-rich e-commerce solution with product management, shopping cart, payment gateway, and admin analytics dashboard.",
+         "Full-stack e-commerce solution built for a family-run boutique, with product management, shopping cart, wishlist, order processing, and an admin analytics dashboard.",
       tech: ["MongoDB", "Express.js", "Node.js", "React"],
       iconName: "ShoppingCart",
       icon: "/logo/antonys-logo.png",
@@ -102,12 +103,12 @@ export const PROJECTS: Project[] = [
       liveUrl: "https://antonys-store-frontend.onrender.com",
       githubUrl: "https://github.com/itzzFirenze/antonys-store.git",
       longDescription:
-         "A fully-featured e-commerce web application built with PHP and MySQL. Includes product listing, category filtering, a shopping cart, secure Stripe checkout, and an admin panel for inventory and order management.",
+         "A full-stack MERN e-commerce application built for a family-run boutique. Includes product browsing, a shopping cart, wishlist, order processing, and a role-based admin panel for managing products, inventory, and orders, with an analytics dashboard.",
       features: [
-         "Product catalog with category filters",
-         "Secure Stripe payment integration",
-         "Order tracking & history",
-         "Admin panels for inventory management",
+         "Product discovery and browsing",
+         "Shopping cart and wishlist",
+         "Order processing and history",
+         "Role-based admin panel with inventory management and analytics",
       ],
    },
    {

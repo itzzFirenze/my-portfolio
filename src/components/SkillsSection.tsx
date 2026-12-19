@@ -19,6 +19,9 @@ const SKILL_ROWS = [
       { name: "Python", icon: "/logo/logo-python.svg", color: "#5eead4" },
       { name: "MongoDB", icon: "/logo/logo-mongodb.svg", color: "#ffb020" },
       { name: "MySQL", icon: "/logo/logo-mysql.svg", color: "#5eead4" },
+      { name: "Java", icon: null, color: "#ff8a3d" },
+      { name: "Spring Boot", icon: null, color: "#5eead4" },
+      { name: "PostgreSQL", icon: null, color: "#5eead4" },
    ],
    [
       { name: "Git", icon: "/logo/logo-github.svg", color: "#ff8a3d" },
